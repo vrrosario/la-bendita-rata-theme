@@ -1,0 +1,39 @@
+<section class="freebies" id="fondos">
+  {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
+  <div class="freebies-grid">
+    {%- for block in section.blocks -%}
+      <figure class="freebie" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" width="252" height="448" loading="lazy">
+          <a class="freebie-dl" href="{{ block.settings.image | image_url: width: 3000 }}" data-download="{{ block.settings.title | default: 'fondo' | handleize }}">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>{{ section.settings.button_label }}
+          </a>
+        {%- else -%}
+          <div class="freebie-ph"><span>Fondo {{ forloop.index }}</span></div>
+          <span class="freebie-dl is-off">{{ section.settings.button_label }}</span>
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fondos de pantalla",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Fondos de pantalla" },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "DESCARGAR" }
+  ],
+  "blocks": [
+    {
+      "type": "wallpaper",
+      "name": "Fondo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen (1290 x 2796)" },
+        { "type": "text", "id": "title", "label": "Nombre" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Fondos de pantalla" }]
+}
+{% endschema %}

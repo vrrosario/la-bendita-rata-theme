@@ -1,0 +1,17 @@
+<div class="marquee" style="--mq-bg: {{ section.settings.bg }}; --mq-fg: {{ section.settings.text_color }};" data-marquee data-speed="{{ section.settings.speed }}">
+  <span class="visually-hidden">{{ section.settings.text }}</span>
+  <div class="marquee-track" aria-hidden="true"><span class="marquee-item">{{ section.settings.text }}</span></div>
+</div>
+
+{% schema %}
+{
+  "name": "Banner de texto",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Texto", "default": "+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+" },
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#FFA31F" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#000000" },
+    { "type": "range", "id": "speed", "label": "Velocidad (px/s)", "min": 30, "max": 200, "step": 10, "default": 70 }
+  ],
+  "presets": [{ "name": "Banner de texto" }]
+}
+{% endschema %}

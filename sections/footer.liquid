@@ -1,0 +1,40 @@
+{%- assign is_contact = false -%}
+{%- if template.suffix == 'contact' -%}{%- assign is_contact = true -%}{%- endif -%}
+<footer class="footer{% if is_contact %} footer--compact{% endif %}" id="newsletter">
+  {%- unless is_contact -%}
+    {%- if section.settings.heading != blank -%}<h2 class="footer-title">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- form 'customer', class: 'footer-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-ok" role="status">¡Gracias, rata! Ya estás dentro.</p>
+      {%- else -%}
+        {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="visually-hidden" for="NewsletterEmail">Email</label>
+        <input type="email" id="NewsletterEmail" name="contact[email]" placeholder="tu correo, rata" autocomplete="email" required>
+        <button type="submit" class="cta">SUSCRIBIRME</button>
+      {%- endif -%}
+    {%- endform -%}
+  {%- endunless -%}
+
+  {%- if settings.social_instagram != blank -%}
+    <a class="social" href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon-instagram' %}</a>
+  {%- endif -%}
+
+  <div class="footer-logo">
+    {%- if settings.logo_footer != blank -%}
+      <img src="{{ settings.logo_footer | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="200" height="77" loading="lazy">
+    {%- else -%}
+      <img src="{{ 'logo-footer.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="200" height="77" loading="lazy">
+    {%- endif -%}
+  </div>
+  <p class="copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | upcase }}</p>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Suscríbase mi pana" }
+  ]
+}
+{% endschema %}

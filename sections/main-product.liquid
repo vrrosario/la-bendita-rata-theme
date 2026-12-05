@@ -1,0 +1,153 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign size_index = -1
+  for option in product.options_with_values
+    assign n = option.name | downcase
+    if n contains 'talla' or n contains 'size'
+      assign size_index = forloop.index0
+    endif
+  endfor
+  assign size_list = ''
+  if size_index >= 0
+    assign size_list = product.options_with_values[size_index].values | join: '|' | downcase
+    assign size_list = '|' | append: size_list | append: '|'
+  endif
+  assign desc_parts = product.description | split: '<table'
+  assign clean_desc = desc_parts | first
+-%}
+<div class="pp" data-product data-handle="{{ product.handle }}">
+  <div class="pp-grid">
+    <div class="gallery" data-gallery>
+      <div class="gallery-main">
+        {%- if product.featured_image -%}
+          <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="608" height="760" fetchpriority="high">
+        {%- else -%}
+          <span class="card-ph"></span>
+        {%- endif -%}
+      </div>
+      <div class="gallery-thumbs" data-gallery-thumbs>
+        {%- for image in product.images -%}
+          {%- assign key = image.src | split: '?' | first | split: '/' | last | downcase -%}
+          <button type="button" class="thumb" data-key="{{ key }}" data-alt="{{ image.alt | downcase | escape }}" data-large="{{ image | image_url: width: 1200 }}" aria-label="Foto {{ forloop.index }}">
+            <img src="{{ image | image_url: width: 300, height: 300, crop: 'center' }}" alt="" width="144" height="144" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="pp-info">
+      <h1 class="pp-title">{{ product.title }}</h1>
+      <p class="pp-price" data-price>{{ current_variant.price | money }}</p>
+
+      {%- form 'product', product, class: 'buy-form', data-buy-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign oi = forloop.index0 -%}
+            <fieldset class="opt{% if oi == size_index %} opt--size{% else %} opt--color{% endif %}" data-opt="{{ oi }}">
+              <legend class="opt-label">{{ option.name }} <span data-opt-value>{{ option.selected_value }}</span></legend>
+              <div class="opt-values">
+                {%- for value in option.values -%}
+                  {%- if oi == size_index -%}
+                    <label class="chip" data-value="{{ value | escape }}"><input type="radio" name="opt{{ oi }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span>{{ value }}</span></label>
+                  {%- else -%}
+                    {%- capture hex -%}{% render 'swatch-color', name: value %}{%- endcapture -%}
+                    <label class="swatch" data-value="{{ value | escape }}"><input type="radio" name="opt{{ oi }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span class="swatch-dot" style="background:{{ hex | strip | default: '#e6e6e6' }}"></span><span class="swatch-name">{{ value }}</span></label>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="buy-row">
+          <div class="qty">
+            <button type="button" data-qty="-1" aria-label="Menos">−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Cantidad">
+            <button type="button" data-qty="1" aria-label="Más">+</button>
+          </div>
+          <button type="submit" class="cta buy-btn" data-buy-btn{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}{{ 'general.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</button>
+        </div>
+        <p class="form-msg" data-form-msg role="alert"></p>
+      {%- endform -%}
+
+      {%- if clean_desc != blank -%}
+        <div class="pp-block">
+          <h2 class="pp-h2">{{ section.settings.story_title }}</h2>
+          <div class="rte">{{ clean_desc }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.shirt_text != blank -%}
+        <div class="pp-block">
+          <h2 class="pp-h3">{{ section.settings.shirt_title }}</h2>
+          <div class="rte rte--small">{{ section.settings.shirt_text }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <details class="guide">
+          <summary>{{ section.settings.guide_title }}</summary>
+          <table class="guide-table">
+            <thead><tr><th>Talla</th><th>Ancho</th><th>Largo</th></tr></thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                {%- assign row = block.settings.size | downcase | prepend: '|' | append: '|' -%}
+                {%- if size_list == '' or size_list contains row -%}
+                  <tr {{ block.shopify_attributes }}><td>{{ block.settings.size }}</td><td>{{ block.settings.width }}</td><td>{{ block.settings.length }}</td></tr>
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+</div>
+
+{%- if section.settings.show_best -%}
+  {%- assign best = section.settings.best_collection -%}
+  {%- if best == blank -%}{%- assign best = collections['all'] -%}{%- endif -%}
+  <section class="best">
+    <h2 class="section-title">{{ section.settings.best_title }}</h2>
+    <div class="grid">
+      {%- assign shown = 0 -%}
+      {%- for p in best.products -%}
+        {%- if p.id != product.id and shown < 4 -%}
+          {% render 'product-card', product: p %}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="section-cta"><a class="cta cta--white" href="{{ best.url }}">VER LA COLECCIÓN</a></div>
+  </section>
+{%- endif -%}
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Producto",
+  "settings": [
+    { "type": "text", "id": "story_title", "label": "Título descripción", "default": "La historia" },
+    { "type": "text", "id": "shirt_title", "label": "Título camiseta", "default": "La camiseta" },
+    { "type": "richtext", "id": "shirt_text", "label": "Texto camiseta", "default": "<p>Next Level 3600 · corte unisex</p><ul><li>Algodón peinado ring-spun 100%, tela ligera (4.3 oz)</li><li>Heather Gray: 90% algodón / 10% poliéster</li><li>Prelavada pa’ que encoja menos</li><li>Costura reforzada de hombro a hombro</li><li>Cuello de rib 1x1 y mangas con dobladillo</li><li>Etiqueta desprendible, costuras laterales</li></ul>" },
+    { "type": "text", "id": "guide_title", "label": "Título guía de tallas", "default": "Guía de tallas (pulgadas)" },
+    { "type": "checkbox", "id": "show_best", "label": "Mostrar más vendidos", "default": true },
+    { "type": "text", "id": "best_title", "label": "Título más vendidos", "default": "Los más vendidos" },
+    { "type": "collection", "id": "best_collection", "label": "Colección más vendidos" }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Talla",
+      "settings": [
+        { "type": "text", "id": "size", "label": "Talla", "default": "M" },
+        { "type": "text", "id": "width", "label": "Ancho" },
+        { "type": "text", "id": "length", "label": "Largo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

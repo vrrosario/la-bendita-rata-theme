@@ -1,0 +1,60 @@
+<div class="cart-backdrop" id="cartBackdrop" data-cart-close></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="{{ 'general.cart' | t }}" aria-hidden="true">
+  <div class="cart-header">
+    <h3>Tu Carrito {% if cart.item_count > 0 %}<small>({{ cart.item_count }})</small>{% endif %}</h3>
+    <button type="button" class="cart-close" data-cart-close aria-label="{{ 'general.close' | t }}">&times;</button>
+  </div>
+
+  <div class="cart-items">
+    {%- if cart.empty -%}
+      <div class="cart-empty">
+        <div class="ce-rat">🐀</div>
+        <h4>Carrito vacío, rata</h4>
+        <p>Aún no has metido nada. Date una vuelta por las piezas y elige tu favorita.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="cta">VER PIEZAS</a>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="cart-item" data-key="{{ item.key }}">
+          <a class="cart-item-img" href="{{ item.url }}">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.image.alt | escape }}" width="80" height="80" loading="lazy">
+            {%- endif -%}
+          </a>
+          <div class="cart-item-meta">
+            <div class="ci-title">{{ item.product.title }}</div>
+            {%- unless item.product.has_only_default_variant -%}
+              <div class="ci-opts">{{ item.variant.title }}</div>
+            {%- endunless -%}
+            <div class="cart-item-qty">
+              <button type="button" data-cart-qty="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="−">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" data-cart-qty="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <div class="cart-item-price">{{ item.final_line_price | money }}</div>
+            <button type="button" class="cart-item-remove" data-cart-qty="{{ item.key }}" data-qty="0">Quitar</button>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  {%- unless cart.empty -%}
+    <div class="cart-footer">
+      <div class="cart-line"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
+      <div class="cart-line"><span>Envío</span><span>Calculado al pagar</span></div>
+      <div class="cart-total"><span>TOTAL</span><b>{{ cart.total_price | money }}</b></div>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="cart-checkout-btn">PAGAR AHORA</button>
+      </form>
+    </div>
+  {%- endunless -%}
+</aside>
+
+{% schema %}
+{
+  "name": "Carrito lateral"
+}
+{% endschema %}

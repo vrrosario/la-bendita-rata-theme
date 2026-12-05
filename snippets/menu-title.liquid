@@ -1,0 +1,8 @@
+{%- comment -%} Spanish names for the default Shopify menu items. Usage: {% render 'menu-title', title: link.title %} {%- endcomment -%}
+{%- assign t = title | downcase | strip -%}
+{%- case t -%}
+  {%- when 'home', 'inicio' -%}Inicio
+  {%- when 'catalog', 'catálogo', 'catalogo', 'productos' -%}Productos
+  {%- when 'contact', 'contacto', 'contáctame', 'contactame' -%}Contáctame
+  {%- else -%}{{ title }}
+{%- endcase -%}

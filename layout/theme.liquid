@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_teal }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- else -%}
+    <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+  {%- endif -%}
+
+  <title>{{ page_title }}{% if current_page != 1 %} &ndash; {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+  {%- if page_description %}<meta property="og:description" content="{{ page_description | escape }}">{% endif %}
+  {%- if template.name == 'product' and product.featured_image %}
+    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+  {%- elsif settings.share_image != blank %}
+    <meta property="og:image" content="https:{{ settings.share_image | image_url: width: 1200, height: 630, crop: 'center' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --c-teal: {{ settings.color_teal }};
+      --c-red: {{ settings.color_red }};
+      --c-red-hover: {{ settings.color_red_hover }};
+      --c-lime: {{ settings.color_lime }};
+      --c-orange: {{ settings.color_orange }};
+      --c-cream: {{ settings.color_bg }};
+      --c-mint: {{ settings.color_cream }};
+      --c-deep: {{ settings.color_deep }};
+      --c-accent: {{ settings.color_accent }};
+      --c-text: {{ settings.color_text }};
+    }
+  </style>
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {%- capture swatch_map -%}{% render 'swatch-map' %}{%- endcapture -%}
+  <script>
+    document.documentElement.className = 'js';
+    try { if (sessionStorage.getItem('lbr_loaded')) document.documentElement.classList.add('no-loader'); } catch (e) {}
+    window.theme = {
+      moneyFormat: {{ shop.money_format | json }},
+      swatches: {{ swatch_map | strip | json }},
+      routes: {
+        cart: {{ routes.cart_url | append: '.js' | json }},
+        cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
+        cartChange: {{ routes.cart_change_url | append: '.js' | json }},
+        root: {{ routes.root_url | json }}
+      },
+      strings: {
+        added: {{ 'general.added' | t | json }},
+        error: {{ 'general.error' | t | json }},
+        soldOut: {{ 'general.sold_out' | t | json }},
+        addToCart: {{ 'general.add_to_cart' | t | json }},
+        adding: {{ 'general.adding' | t | json }},
+        addedBtn: {{ 'general.added_button' | t | json }},
+        unavailable: {{ 'general.unavailable' | t | json }}
+      }
+    };
+  </script>
+  {{ content_for_header }}
+</head>
+
+<body class="t-{{ template.name | handle }}{% if template.suffix %} t-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}{% if settings.show_cursor %} custom-cursor{% endif %}{% if settings.heading_outline %} has-outline{% endif %}">
+  <a class="skip-link" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+
+  {%- if settings.show_loader and template.name == 'index' -%}
+    <div class="loader" id="loader" aria-hidden="true">
+      {%- if settings.logo != blank -%}
+        <img class="loader-logo" src="{{ settings.logo | image_url: width: 1200 }}" alt="" width="600" height="230">
+      {%- else -%}
+        <img class="loader-logo" src="{{ 'logo.svg' | asset_url }}" alt="" width="600" height="230">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {% section 'header' %}
+  {% section 'cart-drawer' %}
+
+  <main id="MainContent">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+  {% render 'quick-view' %}
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

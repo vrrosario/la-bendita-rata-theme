@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "s1": {
+          "type": "size",
+          "settings": {
+            "size": "XS",
+            "width": "17.5",
+            "length": "27"
+          }
+        },
+        "s2": {
+          "type": "size",
+          "settings": {
+            "size": "S",
+            "width": "19",
+            "length": "28"
+          }
+        },
+        "s3": {
+          "type": "size",
+          "settings": {
+            "size": "M",
+            "width": "20.5",
+            "length": "29"
+          }
+        },
+        "s4": {
+          "type": "size",
+          "settings": {
+            "size": "L",
+            "width": "22",
+            "length": "30"
+          }
+        },
+        "s5": {
+          "type": "size",
+          "settings": {
+            "size": "XL",
+            "width": "24",
+            "length": "31"
+          }
+        },
+        "s6": {
+          "type": "size",
+          "settings": {
+            "size": "2XL",
+            "width": "26",
+            "length": "32"
+          }
+        },
+        "s7": {
+          "type": "size",
+          "settings": {
+            "size": "3XL",
+            "width": "28",
+            "length": "33"
+          }
+        },
+        "s8": {
+          "type": "size",
+          "settings": {
+            "size": "4XL",
+            "width": "30",
+            "length": "34"
+          }
+        },
+        "s9": {
+          "type": "size",
+          "settings": {
+            "size": "5XL",
+            "width": "32",
+            "length": "35"
+          }
+        },
+        "s10": {
+          "type": "size",
+          "settings": {
+            "size": "6XL",
+            "width": "",
+            "length": ""
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

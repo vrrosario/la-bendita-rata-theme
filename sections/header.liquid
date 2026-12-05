@@ -1,0 +1,47 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<header class="header{% if template.name != 'index' %} header--solid{% endif %}" id="header">
+  <a href="{{ routes.root_url }}" class="header-logo" aria-label="{{ shop.name | escape }}">
+    {%- if settings.logo != blank -%}
+      <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="145" height="56">
+    {%- else -%}
+      <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="145" height="56">
+    {%- endif -%}
+  </a>
+
+  <nav class="header-nav" aria-label="Principal">
+    {%- if menu.links.size > 0 -%}
+      {%- for link in menu.links -%}<a href="{{ link.url }}">{% render 'menu-title', title: link.title %}</a>{%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.root_url }}">Inicio</a>
+      <a href="{{ routes.all_products_collection_url }}">Productos</a>
+      <a href="{{ routes.root_url }}pages/contact">Contáctame</a>
+    {%- endif -%}
+  </nav>
+
+  <div class="header-actions">
+    <a href="{{ routes.cart_url }}" class="cart-btn" data-cart-open aria-label="{{ 'general.cart' | t }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+      <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" id="cartCount">{{ cart.item_count }}</span>
+    </a>
+    <button type="button" class="burger" id="burger" aria-label="{{ 'general.menu' | t }}" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  {%- if menu.links.size > 0 -%}
+    {%- for link in menu.links -%}<a href="{{ link.url }}">{% render 'menu-title', title: link.title %}</a>{%- endfor -%}
+  {%- else -%}
+    <a href="{{ routes.root_url }}">Inicio</a>
+    <a href="{{ routes.all_products_collection_url }}">Productos</a>
+    <a href="{{ routes.root_url }}pages/contact">Contáctame</a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cabecera",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menú", "default": "main-menu" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{%- assign coll = section.settings.collection -%}
+{%- if coll == blank -%}{%- assign coll = collections['all'] -%}{%- endif -%}
+<section class="shop" id="tienda">
+  {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- if coll.products.size > 0 -%}
+    <div class="grid">
+      {%- for product in coll.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="empty-note">No hay productos publicados en la tienda online.</p>
+  {%- endif -%}
+  {%- if section.settings.button_label != blank -%}
+    <div class="section-cta"><a class="cta" href="{{ coll.url }}">{{ section.settings.button_label }}</a></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Productos destacados",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Todos los t-shirts a $40!!!" },
+    { "type": "collection", "id": "collection", "label": "Colección" },
+    { "type": "range", "id": "limit", "label": "Productos", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "VER LA COLECCIÓN" }
+  ],
+  "presets": [{ "name": "Productos destacados" }]
+}
+{% endschema %}

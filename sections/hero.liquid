@@ -1,0 +1,37 @@
+<section class="hero">
+  {%- if section.settings.image != blank -%}
+    <picture class="hero-media">
+      {%- if section.settings.image_mobile != blank -%}
+        <source media="(max-width: 768px)" srcset="{{ section.settings.image_mobile | image_url: width: 800 }} 800w, {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+      {%- endif -%}
+      <img src="{{ section.settings.image | image_url: width: 1800 }}" srcset="{{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1800 }} 1800w, {{ section.settings.image | image_url: width: 2880 }} 2880w" sizes="100vw" alt="{{ section.settings.image_alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
+    </picture>
+  {%- else -%}
+    <div class="hero-media hero-media--empty" aria-hidden="true"><span>Sube la foto del hero</span></div>
+  {%- endif -%}
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    {%- if section.settings.heading != blank -%}<h1 class="hero-title">{{ section.settings.heading }}</h1>{%- endif -%}
+    {%- if section.settings.subheading != blank -%}<p class="hero-sub">{{ section.settings.subheading }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="cta hero-cta" href="{% if section.settings.button_link != blank %}{{ section.settings.button_link }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Foto ordenador" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Foto móvil" },
+    { "type": "text", "id": "image_alt", "label": "Descripción de la foto", "default": "Camiseta de La Bendita Rata" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "SI TE DA ASCO, ES TUYO." },
+    { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "T-shirts feos, humor turbio y una rata endeudada." },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "QUIERO UNO" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

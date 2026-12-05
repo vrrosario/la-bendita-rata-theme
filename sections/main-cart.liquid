@@ -1,0 +1,59 @@
+<section class="page">
+  <h1 class="section-title">Tu Carrito</h1>
+
+  {%- if cart.empty -%}
+    <div class="cart-empty" style="text-align:left;padding:20px 0;">
+      <h4>Carrito vacío, rata</h4>
+      <p style="margin-left:0;">Aún no has metido nada. Date una vuelta por las piezas y elige tu favorita.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="cta">VER PIEZAS</a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" id="cart-page-form">
+      <table class="cart-page-table">
+        <thead>
+          <tr><th>Producto</th><th>Cantidad</th><th style="text-align:right">Total</th></tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div class="cart-page-item">
+                  {%- if item.image -%}
+                    <a href="{{ item.url }}"><img src="{{ item.image | image_url: width: 180, height: 180, crop: 'center' }}" alt="{{ item.image.alt | escape }}" width="90" height="90" loading="lazy"></a>
+                  {%- endif -%}
+                  <div>
+                    <a class="ci-title" href="{{ item.url }}">{{ item.product.title }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <div class="ci-opts">{{ item.variant.title }}</div>
+                    {%- endunless -%}
+                    <div>{{ item.final_price | money }}</div>
+                    <a href="{{ item.url_to_remove }}" class="cart-item-remove" style="display:inline-block">Quitar</a>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <input class="cart-page-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Cantidad">
+              </td>
+              <td style="text-align:right"><span class="cart-item-price">{{ item.final_line_price | money }}</span></td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      <div class="cart-page-foot">
+        <div class="cart-page-totals">
+          <div class="cart-total"><span>TOTAL</span><b>{{ cart.total_price | money }}</b></div>
+          <div class="cart-line" style="margin-top:10px">Envío e impuestos se calculan al pagar.</div>
+          <div class="cart-page-actions">
+            <button type="submit" name="update">Actualizar</button>
+            <button type="submit" name="checkout">Pagar ahora</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Página de carrito" }
+{% endschema %}

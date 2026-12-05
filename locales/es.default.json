@@ -1,0 +1,16 @@
+{
+  "general": {
+    "skip_to_content": "Saltar al contenido",
+    "added": "Añadido al carrito",
+    "error": "No se ha podido añadir. Inténtalo otra vez.",
+    "cart": "Carrito",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "sold_out": "Agotado",
+    "add_to_cart": "Añade al carrito",
+    "adding": "Añadiendo…",
+    "added_button": "¡Añadido!",
+    "unavailable": "No disponible",
+    "cart_empty": "Carrito vacío"
+  }
+}

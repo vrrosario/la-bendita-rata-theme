@@ -1,0 +1,23 @@
+<section class="shop shop--page">
+  <h1 class="section-title">Buscar</h1>
+  <form action="{{ routes.search_url }}" method="get" class="search-form" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Busca una pieza" aria-label="Buscar">
+    <input type="hidden" name="type" value="product">
+    <button type="submit" class="cta">BUSCAR</button>
+  </form>
+  {%- if search.performed -%}
+    {%- if search.results.size > 0 -%}
+      <div class="grid">
+        {%- for item in search.results limit: 24 -%}
+          {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty-note">No hay resultados para «{{ search.terms | escape }}».</p>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Búsqueda" }
+{% endschema %}

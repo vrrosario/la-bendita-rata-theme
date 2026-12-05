@@ -1,0 +1,17 @@
+<section class="shop shop--page">
+  <h1 class="section-title">{{ collection.title }}</h1>
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products.size > 0 -%}
+      <div class="grid">
+        {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- else -%}
+      <p class="empty-note">Todavía no hay piezas aquí. Vuelve pronto, rata.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{ "name": "Colección" }
+{% endschema %}

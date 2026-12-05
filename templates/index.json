@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "freebies": {
+      "type": "freebies",
+      "settings": {},
+      "blocks": {
+        "w1": {
+          "type": "wallpaper",
+          "settings": {}
+        },
+        "w2": {
+          "type": "wallpaper",
+          "settings": {}
+        },
+        "w3": {
+          "type": "wallpaper",
+          "settings": {}
+        },
+        "w4": {
+          "type": "wallpaper",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured",
+    "freebies"
+  ]
+}

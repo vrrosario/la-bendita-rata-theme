@@ -1,0 +1,26 @@
+<section class="shop shop--page" style="--cols: {{ section.settings.columns }};">
+  <h1 class="section-title">Colecciones</h1>
+  <div class="grid">
+    {%- for collection in collections -%}
+      <a href="{{ collection.url }}" class="card">
+        <div class="card-media"><div>
+          {%- if collection.featured_image -%}
+            {{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: collection.title }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div></div>
+        <div class="card-info"><h3>{{ collection.title }}</h3></div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de colecciones",
+  "settings": [
+    { "type": "range", "id": "columns", "label": "Columnas (ordenador)", "min": 2, "max": 5, "step": 1, "default": 3 }
+  ]
+}
+{% endschema %}

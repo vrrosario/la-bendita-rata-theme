@@ -1,0 +1,8 @@
+{%- comment -%} Devuelve el hex de un color por su nombre. Uso: {% capture hex %}{% render 'swatch-color', name: value %}{% endcapture %} {%- endcomment -%}
+{%- assign key = name | downcase | strip -%}
+{%- capture map -%}{% render 'swatch-map' %}{%- endcapture -%}
+{%- assign pairs = map | strip | split: ';' -%}
+{%- for pair in pairs -%}
+  {%- assign kv = pair | strip | split: '|' -%}
+  {%- if kv[0] == key -%}{{ kv[1] }}{%- break -%}{%- endif -%}
+{%- endfor -%}

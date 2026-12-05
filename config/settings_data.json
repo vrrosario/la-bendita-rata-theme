@@ -1,0 +1,19 @@
+{
+  "current": {
+    "color_teal": "#00A5B1",
+    "color_red": "#FF3A1F",
+    "color_red_hover": "#E02B14",
+    "color_lime": "#93DD02",
+    "color_orange": "#FFA31F",
+    "color_bg": "#F4ECD6",
+    "color_cream": "#FFF8E7",
+    "color_deep": "#2F6578",
+    "color_accent": "#FFD166",
+    "color_text": "#1A1A1A",
+    "show_loader": true,
+    "loader_once": true,
+    "show_cursor": true,
+    "heading_outline": false,
+    "social_instagram": "https://www.instagram.com/labenditarata/"
+  }
+}
