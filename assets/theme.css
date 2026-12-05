@@ -127,6 +127,7 @@ input, textarea, select { font: inherit; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 240px)); justify-content: center; gap: 48px; }
 .card { display: flex; flex-direction: column; min-width: 0; }
 .card-media { position: relative; aspect-ratio: 1; background: #fff; }
+.card-media > img { position: absolute; inset: 0; }
 .card-media::after { content: ''; position: absolute; inset: -7px; pointer-events: none; background: url('wiggle-1.svg') center / 100% 100% no-repeat; animation: wiggle .75s steps(1) infinite; }
 @keyframes wiggle { 0% { background-image: url('wiggle-1.svg'); } 33% { background-image: url('wiggle-2.svg'); } 66% { background-image: url('wiggle-3.svg'); } }
 @keyframes wiggle-w { 0% { background-image: url('wiggle-1-w.svg'); } 33% { background-image: url('wiggle-2-w.svg'); } 66% { background-image: url('wiggle-3-w.svg'); } }
@@ -189,12 +190,12 @@ input, textarea, select { font: inherit; }
 .pp-info, .qv-info { min-width: 0; max-width: 100%; }
 .pp-grid { display: grid; grid-template-columns: minmax(0, 627px) minmax(0, 593px); gap: 64px; justify-content: center; align-items: start; }
 .gallery { position: sticky; top: 124px; display: flex; flex-direction: column; gap: 16px; }
-.gallery-main { aspect-ratio: 1; background: #fff; border: 3px solid #000; }
+.gallery-main { position: relative; aspect-ratio: 1; background: #fff; border: 3px solid #000; overflow: hidden; }
 .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gallery, .gallery-main, .gallery-thumbs, .thumb { min-width: 0; max-width: 100%; }
 .thumb img, .gallery-main img { max-width: 100%; }
-.thumb { aspect-ratio: 1; background: #fff; border: 3px solid #000; padding: 0; overflow: hidden; }
+.thumb { position: relative; aspect-ratio: 1; background: #fff; border: 3px solid #000; padding: 0; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb[aria-current="true"] { box-shadow: 0 0 0 3px var(--c-red); }
 .pp-title { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1; }
@@ -364,3 +365,6 @@ body.is-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* imágenes cuadradas: la foto se ajusta al marco sin desbordarlo (Safari no resuelve height:100% en cajas con aspect-ratio) */
+.gallery-main img, .gallery-main svg, .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
