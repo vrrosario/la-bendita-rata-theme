@@ -9,7 +9,7 @@
     var de = document.documentElement, vv = window.visualViewport || {};
     var w = de.clientWidth, wide = [];
     document.querySelectorAll('body *').forEach(function (e) {
-      if (e === box) return;
+      if (e === box || e.closest('.cart-layer, .marquee-track, #quickView[hidden], .skip-link')) return;
       var r = e.getBoundingClientRect();
       if (r.width && (r.right > w + 1 || r.left < -1)) wide.push([Math.round(r.right - w), desc(e) + ' L' + Math.round(r.left) + ' R' + Math.round(r.right) + ' W' + Math.round(r.width)]);
     });
