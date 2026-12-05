@@ -182,6 +182,7 @@ input, textarea, select { font: inherit; }
 @media (max-width: 768px) { .footer { padding: 48px 20px 24px; } .footer-logo img { width: 160px; } }
 
 /* ---------- producto ---------- */
+.pp, .best, .shop, .freebies, .contact { overflow-x: clip; }
 .pp { background: var(--c-mint); padding: 130px 80px 90px; }
 .pp-info, .qv-info { min-width: 0; max-width: 100%; }
 .pp-grid { display: grid; grid-template-columns: minmax(0, 627px) minmax(0, 593px); gap: 64px; justify-content: center; align-items: start; }
@@ -200,17 +201,17 @@ input, textarea, select { font: inherit; }
 .opt-label span { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #666; margin-left: 8px; }
 .opt-values { display: flex; flex-wrap: wrap; max-width: 100%; align-items: flex-start; gap: 18px 10px; }
 .swatch, .chip { position: relative; }
-.swatch input, .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; font-size: 16px; }
+.swatch, .chip { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .swatch, .chip, button, a, .cta, .cta-secondary, .thumb { touch-action: manipulation; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; text-align: center; }
 .swatch-dot { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(0,0,0,.12); background-clip: padding-box; transition: border-color .15s; }
 @media (hover: hover) { .swatch:hover .swatch-dot { border-color: rgba(0,0,0,.35); } }
 .swatch-name { display: block; font-size: 11px; line-height: 1.2; min-height: 2.4em; color: #000; text-shadow: none; }
-.swatch input:checked + .swatch-dot { border-color: #000; }
-.swatch input:checked ~ .swatch-name { text-shadow: .35px 0 0 currentColor, -.35px 0 0 currentColor; }
+.swatch[aria-checked="true"] .swatch-dot { border-color: #000; }
+.swatch[aria-checked="true"] .swatch-name { text-shadow: .35px 0 0 currentColor, -.35px 0 0 currentColor; }
 .chip span { display: block; min-width: 48px; padding: 12px 18px; border: 2px solid #000; background: #fff; font-size: 14px; text-align: center; line-height: 1.2; }
-.chip input:checked + span { background: #000; color: #fff; }
-.chip input:focus-visible + span, .swatch input:focus-visible + .swatch-dot { outline: 3px solid var(--c-red); outline-offset: 3px; }
+.chip[aria-checked="true"] span { background: #000; color: #fff; }
+.chip:focus-visible span, .swatch:focus-visible .swatch-dot { outline: 3px solid var(--c-red); outline-offset: 3px; }
 .buy-row { display: flex; gap: 20px; align-items: stretch; }
 .qty { display: flex; align-items: center; justify-content: space-between; width: 156px; height: 59px; padding: 0 18px; background: #fff; border: 3px solid #000; }
 .qty button { font-family: 'Lilita One', sans-serif; font-size: 24px; width: 28px; }

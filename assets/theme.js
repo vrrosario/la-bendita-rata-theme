@@ -121,14 +121,16 @@
   /* ---------- producto (página y quick view comparten esto) ---------- */
   function variantsOf(root) { try { return JSON.parse($('[data-variants]', root).textContent); } catch (e) { return []; } }
   function optIndex(root, kind) { var f = $('.opt--' + kind, root); return f ? parseInt(f.getAttribute('data-opt'), 10) : -1; }
-  function selected(root) { return $$('.opt', root).map(function (f) { var c = $('input:checked', f); return c ? c.value : null; }); }
+  function picked(f) { return $('[aria-checked="true"]', f); }
+  function selected(root) { return $$('.opt', root).map(function (f) { var c = picked(f); return c ? c.getAttribute('data-value') : null; }); }
   function findVariant(root) {
     var sel = selected(root);
     return variantsOf(root).filter(function (v) {
       return sel.every(function (val, i) { return v['option' + (i + 1)] === val; });
     })[0] || null;
   }
-  function colorValue(root) { var c = $('.opt--color input:checked', root); return c ? c.value : ''; }
+  function colorValue(root) { var f = $('.opt--color', root); var c = f && picked(f); return c ? c.getAttribute('data-value') : ''; }
+  function pick(btn) { $$('[role="radio"]', btn.closest('.opt')).forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); }); }
 
   function setMain(gallery, thumb) {
     var main = $('[data-gallery-main]', gallery);
@@ -173,16 +175,15 @@
       var size = chip.getAttribute('data-value');
       var ok = vs.some(function (v) { return v['option' + (si + 1)] === size && (ci < 0 || v['option' + (ci + 1)] === color); });
       chip.hidden = !ok;
-      var inp = $('input', chip);
-      if (ok && !firstOk) firstOk = inp;
-      if (!ok && inp.checked) needMove = true;
+      if (ok && !firstOk) firstOk = chip;
+      if (!ok && chip.getAttribute('aria-checked') === 'true') needMove = true;
     });
-    if (needMove && firstOk) firstOk.checked = true;
+    if (needMove && firstOk) pick(firstOk);
   }
 
   function syncProduct(root) {
     filterSizes(root);
-    $$('.opt', root).forEach(function (f) { var c = $('input:checked', f), o = $('[data-opt-value]', f); if (c && o) o.textContent = c.value; });
+    $$('.opt', root).forEach(function (f) { var c = picked(f), o = $('[data-opt-value]', f); if (c && o) o.textContent = c.getAttribute('data-value'); });
     var v = findVariant(root);
     var btn = $('[data-buy-btn]', root), id = $('[data-variant-id]', root), price = $('[data-price]', root);
     if (!btn) return;
@@ -195,10 +196,12 @@
 
   function initProduct(root) { filterSizes(root); filterGallery(root); syncProduct(root); }
 
-  document.addEventListener('change', function (e) {
-    var input = e.target.closest('.opt input'); if (!input) return;
-    var root = input.closest('[data-product]'); if (!root) return;
-    if (input.closest('.opt--color')) { filterSizes(root); filterGallery(root); }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.opt [role="radio"]'); if (!btn) return;
+    var root = btn.closest('[data-product]'); if (!root) return;
+    e.preventDefault();
+    pick(btn);
+    if (btn.closest('.opt--color')) { filterSizes(root); filterGallery(root); }
     syncProduct(root);
   });
 
@@ -252,9 +255,9 @@
       var values = o.values || vs.map(function (v) { return v['option' + (i + 1)]; }).filter(function (x, j, a) { return a.indexOf(x) === j; });
       var size = isSize(name), cur = first['option' + (i + 1)];
       var items = values.map(function (val) {
-        var r = '<input type="radio" name="qv' + i + '" value="' + esc(val) + '"' + (val === cur ? ' checked' : '') + '>';
-        if (size) return '<label class="chip" data-value="' + esc(val) + '">' + r + '<span>' + esc(val) + '</span></label>';
-        return '<label class="swatch" data-value="' + esc(val) + '">' + r + '<span class="swatch-dot" style="background:' + (swatchHex[val.toLowerCase()] || '#e6e6e6') + '"></span><span class="swatch-name">' + esc(val) + '</span></label>';
+        var a = ' data-value="' + esc(val) + '" role="radio" aria-checked="' + (val === cur ? 'true' : 'false') + '"';
+        if (size) return '<button type="button" class="chip"' + a + '><span>' + esc(val) + '</span></button>';
+        return '<button type="button" class="swatch"' + a + '><span class="swatch-dot" style="background:' + (swatchHex[val.toLowerCase()] || '#e6e6e6') + '"></span><span class="swatch-name">' + esc(val) + '</span></button>';
       }).join('');
       return '<div role="radiogroup" aria-label="' + esc(name) + '" class="opt ' + (size ? 'opt--size' : 'opt--color') + '" data-opt="' + i + '"><p class="opt-label">' + esc(name) + ' <span data-opt-value>' + esc(cur) + '</span></p><div class="opt-values">' + items + '</div></div>';
     }).join('');

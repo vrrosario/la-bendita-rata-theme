@@ -49,10 +49,10 @@
               <div class="opt-values">
                 {%- for value in option.values -%}
                   {%- if oi == size_index -%}
-                    <label class="chip" data-value="{{ value | escape }}"><input type="radio" name="opt{{ oi }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span>{{ value }}</span></label>
+                    <button type="button" class="chip" data-value="{{ value | escape }}" role="radio" aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}"><span>{{ value }}</span></button>
                   {%- else -%}
                     {%- capture hex -%}{% render 'swatch-color', name: value %}{%- endcapture -%}
-                    <label class="swatch" data-value="{{ value | escape }}"><input type="radio" name="opt{{ oi }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span class="swatch-dot" style="background:{{ hex | strip | default: '#e6e6e6' }}"></span><span class="swatch-name">{{ value }}</span></label>
+                    <button type="button" class="swatch" data-value="{{ value | escape }}" role="radio" aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}"><span class="swatch-dot" style="background:{{ hex | strip | default: '#e6e6e6' }}"></span><span class="swatch-name">{{ value }}</span></button>
                   {%- endif -%}
                 {%- endfor -%}
               </div>
