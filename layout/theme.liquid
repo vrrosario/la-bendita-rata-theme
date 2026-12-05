@@ -100,5 +100,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {%- if request.path contains '/' -%}<script>if (/[?&]debug=1/.test(location.search)) { var d = document.createElement('script'); d.src = {{ 'debug.js' | asset_url | json }}; d.defer = true; document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(d); }); }</script>{%- endif -%}
 </body>
 </html>
