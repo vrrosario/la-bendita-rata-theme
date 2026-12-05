@@ -94,6 +94,38 @@
   }
 
   /* ---------- vídeo del hero (la foto se queda debajo hasta que el vídeo arranca) ---------- */
+  // Si el archivo de vídeo trae franjas negras arriba o abajo, las saca del encuadre.
+  function trimBars(v) {
+    var vw = v.videoWidth, vh = v.videoHeight;
+    if (!vw || !vh) return;
+    var H = 256, c = document.createElement('canvas'); c.width = 32; c.height = H;
+    var ctx = c.getContext('2d'), d;
+    try { ctx.drawImage(v, 0, 0, 32, H); d = ctx.getImageData(0, 0, 32, H).data; } catch (e) { return; }
+    function dark(y) { var sum = 0, max = 0; for (var x = 0; x < 32; x++) { var i = (y * 32 + x) * 4, l = (d[i] + d[i + 1] + d[i + 2]) / 3; sum += l; if (l > max) max = l; } return sum / 32 < 18 && max < 45; }
+    var top = 0, bot = 0;
+    while (top < H && dark(top)) top++;
+    while (bot < H && dark(H - 1 - bot)) bot++;
+    if (top + bot > H * 0.4) return; // fotograma oscuro, no son franjas
+    v._bars = { t: top / H * vh, b: bot / H * vh };
+    fitBars(v);
+    if (!v._barsResize) { v._barsResize = true; window.addEventListener('resize', function () { fitBars(v); }); }
+  }
+  function fitBars(v) {
+    var bars = v._bars; if (!bars) return;
+    var box = v.getBoundingClientRect(), bw = box.width, bh = box.height, vw = v.videoWidth, vh = v.videoHeight;
+    if (!bw || !bh) return;
+    var k = Math.max(bw / vw, bh / vh), rh = vh * k;
+    var posY = parseFloat((getComputedStyle(v).objectPosition.split(' ')[1] || '50%')) / 100;
+    var rTop = (bh - rh) * posY;
+    var cTop = rTop + bars.t * k, cBot = rTop + rh - bars.b * k, cH = cBot - cTop;
+    var s = 1, ty = 0;
+    if (cH < bh) { s = bh / cH; ty = -s * ((cTop + cBot) / 2 - bh / 2); }
+    else if (cBot < bh) ty = bh - cBot;
+    else if (cTop > 0) ty = -cTop;
+    v.style.transformOrigin = '50% 50%';
+    v.style.transform = (ty || s !== 1) ? 'translateY(' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')' : '';
+  }
+
   function initHeroVideo() {
     var vids = $$('[data-hero-video]');
     if (!vids.length || reduceMotion) return;
@@ -107,7 +139,10 @@
       active = pick;
       if (!pick) return;
       if (!pick.getAttribute('src')) {
-        pick.addEventListener('playing', function () { pick.classList.add('is-playing'); }, { once: true });
+        pick.addEventListener('playing', function () {
+          setTimeout(function () { trimBars(pick); pick.classList.add('is-playing'); }, 250);
+          setTimeout(function () { trimBars(pick); }, 1500);
+        }, { once: true });
         pick.src = pick.getAttribute('data-src');
       }
       var p = pick.play();
