@@ -1,44 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/hero-desktop.webp",
+        "image_mobile": "shopify://shop_images/hero-mobile.webp",
+        "image_alt": "Camiseta de La Bendita Rata",
+        "heading": "SI TE DA ASCO, <br>ES TUYO.",
+        "subheading": "T-shirts feos, humor turbio<br> y una rata endeudada.",
+        "button_label": "QUIERO UNO",
+        "button_link": ""
+      }
     },
     "marquee": {
       "type": "marquee",
-      "settings": {}
+      "settings": {
+        "text": "+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+",
+        "bg": "#ffa31f",
+        "text_color": "#000000",
+        "speed": 70
+      }
     },
     "featured": {
       "type": "featured-collection",
-      "settings": {}
+      "settings": {
+        "heading": "Todos los t-shirts a $40!!!",
+        "collection": "",
+        "limit": 4,
+        "button_label": "VER LA COLECCIÓN"
+      }
     },
     "freebies": {
       "type": "freebies",
-      "settings": {},
       "blocks": {
         "w1": {
           "type": "wallpaper",
-          "settings": {}
-        },
-        "w2": {
-          "type": "wallpaper",
-          "settings": {}
-        },
-        "w3": {
-          "type": "wallpaper",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/fondo-4-las-antorchas.jpg",
+            "title": ""
+          }
         },
         "w4": {
           "type": "wallpaper",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/fondo-2-el-callejon.jpg",
+            "title": ""
+          }
+        },
+        "w2": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-3-la-mosca.jpg",
+            "title": ""
+          }
+        },
+        "w3": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-1-el-sofa.jpg",
+            "title": ""
+          }
         }
       },
       "block_order": [
         "w1",
+        "w4",
         "w2",
-        "w3",
-        "w4"
-      ]
+        "w3"
+      ],
+      "settings": {
+        "heading": "Fondos de pantalla",
+        "button_label": "DESCARGAR"
+      }
     }
   },
   "order": [
