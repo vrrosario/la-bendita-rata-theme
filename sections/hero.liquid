@@ -9,6 +9,43 @@
   {%- else -%}
     <div class="hero-media hero-media--empty" aria-hidden="true"><span>Sube la foto del hero</span></div>
   {%- endif -%}
+  {%- comment -%} Vídeo opcional: la foto queda debajo y se ve mientras el vídeo carga. {%- endcomment -%}
+  {%- for slot in (1..2) -%}
+    {%- liquid
+      if slot == 1
+        assign vid = section.settings.video
+        assign vmedia = '(min-width: 1025px)'
+        assign maxw = 1920
+        if section.settings.video_mobile == blank
+          assign vmedia = 'all'
+        endif
+      else
+        assign vid = section.settings.video_mobile
+        assign vmedia = '(max-width: 1024px)'
+        assign maxw = 1080
+      endif
+      assign best_url = ''
+      assign best_w = 0
+      if vid != blank
+        for src in vid.sources
+          if src.format == 'mp4' and src.width <= maxw and src.width > best_w
+            assign best_url = src.url
+            assign best_w = src.width
+          endif
+        endfor
+        if best_url == ''
+          for src in vid.sources
+            if src.format == 'mp4'
+              assign best_url = src.url
+            endif
+          endfor
+        endif
+      endif
+    -%}
+    {%- if best_url != '' -%}
+      <video class="hero-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-hero-video data-media="{{ vmedia }}" data-src="{{ best_url }}"></video>
+    {%- endif -%}
+  {%- endfor -%}
   <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="hero-copy">
@@ -26,6 +63,10 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Foto ordenador" },
     { "type": "image_picker", "id": "image_mobile", "label": "Foto móvil" },
+    { "type": "header", "content": "Vídeo (opcional)" },
+    { "type": "paragraph", "content": "La foto se ve mientras el vídeo carga y si el visitante tiene activado reducir movimiento." },
+    { "type": "video", "id": "video", "label": "Vídeo ordenador" },
+    { "type": "video", "id": "video_mobile", "label": "Vídeo móvil y tablet" },
     { "type": "text", "id": "image_alt", "label": "Descripción de la foto", "default": "Camiseta de La Bendita Rata" },
     { "type": "text", "id": "heading", "label": "Título", "default": "SI TE DA ASCO, ES TUYO." },
     { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "T-shirts feos, humor turbio y una rata endeudada." },

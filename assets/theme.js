@@ -93,6 +93,30 @@
     });
   }
 
+  /* ---------- vídeo del hero (la foto se queda debajo hasta que el vídeo arranca) ---------- */
+  function initHeroVideo() {
+    var vids = $$('[data-hero-video]');
+    if (!vids.length || reduceMotion) return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return;
+    var active = null;
+    function choose() {
+      var pick = vids.filter(function (v) { var m = v.getAttribute('data-media'); return m === 'all' || window.matchMedia(m).matches; })[0];
+      if (pick === active) return;
+      if (active) { active.pause(); active.classList.remove('is-playing'); }
+      active = pick;
+      if (!pick) return;
+      if (!pick.getAttribute('src')) {
+        pick.addEventListener('playing', function () { pick.classList.add('is-playing'); }, { once: true });
+        pick.src = pick.getAttribute('data-src');
+      }
+      var p = pick.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    var start = function () { choose(); var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(choose, 250); }); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  }
+
   /* ---------- carrito ---------- */
   function openCart() {
     var d = $('#cartDrawer'), b = $('#cartBackdrop'); if (!d) return;
@@ -350,6 +374,7 @@
     initCursor();
     initHeader();
     initMarquee();
+    initHeroVideo();
     $$('[data-product]').forEach(initProduct);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
