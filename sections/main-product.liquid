@@ -78,13 +78,6 @@
         </div>
       {%- endif -%}
 
-      {%- if section.settings.shirt_text != blank -%}
-        <div class="pp-block">
-          <h2 class="pp-h3">{{ section.settings.shirt_title }}</h2>
-          <div class="rte rte--small">{{ section.settings.shirt_text }}</div>
-        </div>
-      {%- endif -%}
-
       {%- if section.blocks.size > 0 -%}
         <details class="guide">
           <summary>{{ section.settings.guide_title }}</summary>
@@ -131,8 +124,6 @@
   "name": "Producto",
   "settings": [
     { "type": "text", "id": "story_title", "label": "Título descripción", "default": "La historia" },
-    { "type": "text", "id": "shirt_title", "label": "Título camiseta", "default": "La camiseta" },
-    { "type": "richtext", "id": "shirt_text", "label": "Texto camiseta", "default": "<p>Next Level 3600 · corte unisex</p><ul><li>Algodón peinado ring-spun 100%, tela ligera (4.3 oz)</li><li>Heather Gray: 90% algodón / 10% poliéster</li><li>Prelavada pa’ que encoja menos</li><li>Costura reforzada de hombro a hombro</li><li>Cuello de rib 1x1 y mangas con dobladillo</li><li>Etiqueta desprendible, costuras laterales</li></ul>" },
     { "type": "text", "id": "guide_title", "label": "Título guía de tallas", "default": "Guía de tallas (pulgadas)" },
     { "type": "checkbox", "id": "show_best", "label": "Mostrar más vendidos", "default": true },
     { "type": "text", "id": "best_title", "label": "Título más vendidos", "default": "Los más vendidos" },
