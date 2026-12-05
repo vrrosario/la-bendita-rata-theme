@@ -109,7 +109,7 @@ input, textarea, select { font: inherit; }
 }
 @media (max-width: 600px) {
   .hero { height: clamp(460px, 159vw, calc(100svh - 120px)); }
-  .hero-title { font-size: clamp(30px, 9vw, 40px); }
+  .hero-title { font-size: calc((100vw - 48px) / 7); line-height: 1; }
 }
 
 /* ---------- banner (CSS: lo mueve el compositor) ---------- */
