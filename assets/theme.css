@@ -5,8 +5,8 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; background: var(--c-teal); }
-body { font-family: 'Inter', sans-serif; color: var(--c-text); background: var(--c-cream); line-height: 1.5; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; background: var(--c-teal); overflow-x: hidden; }
+body { font-family: 'Inter', sans-serif; color: var(--c-text); background: var(--c-cream); line-height: 1.5; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -185,15 +185,15 @@ input, textarea { font: inherit; }
 .opt { border: 0; min-width: 0; }
 .opt-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
 .opt-label span { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #666; margin-left: 8px; }
-.opt-values { display: flex; flex-wrap: wrap; gap: 18px 14px; }
+.opt-values { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 10px; }
 .swatch, .chip { position: relative; }
 .swatch input, .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 66px; text-align: center; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; text-align: center; }
 .swatch-dot { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(0,0,0,.12); background-clip: padding-box; transition: border-color .15s; }
 .swatch:hover .swatch-dot { border-color: rgba(0,0,0,.35); }
-.swatch-name { font-size: 11px; line-height: 1.2; color: #000; }
+.swatch-name { display: block; font-size: 11px; line-height: 1.2; min-height: 2.4em; color: #000; text-shadow: none; }
 .swatch input:checked + .swatch-dot { border-color: #000; }
-.swatch input:checked ~ .swatch-name { font-weight: 700; }
+.swatch input:checked ~ .swatch-name { text-shadow: .35px 0 0 currentColor, -.35px 0 0 currentColor; }
 .chip span { display: block; min-width: 48px; padding: 12px 18px; border: 2px solid #000; background: #fff; font-size: 14px; text-align: center; line-height: 1.2; }
 .chip input:checked + span { background: #000; color: #fff; }
 .chip input:focus-visible + span, .swatch input:focus-visible + .swatch-dot { outline: 3px solid var(--c-red); outline-offset: 3px; }
@@ -291,10 +291,12 @@ body.is-locked { overflow: hidden; }
 .search-form input { flex: 1; padding: 14px 18px; border: 3px solid #000; background: #fff; font-size: 16px; }
 @media (max-width: 768px) { .page { padding: 110px 18px 56px; } .search-form { flex-direction: column; } }
 
-.cart-backdrop { position: fixed; inset: 0; z-index: 1099; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.cart-layer { position: fixed; inset: 0; z-index: 1100; overflow: hidden; pointer-events: none; }
+.cart-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s; }
 .cart-backdrop.open { opacity: 1; pointer-events: auto; }
-.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1100; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--c-mint); transform: translateX(105%); transition: transform .4s cubic-bezier(.7,0,.2,1); }
-.cart-drawer.open { transform: none; }
+.cart-drawer.open { pointer-events: auto; }
+.cart-drawer { position: absolute; top: 0; right: 0; bottom: 0; visibility: hidden; transition: transform .4s cubic-bezier(.7,0,.2,1), visibility 0s .4s; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--c-mint); transform: translateX(105%); }
+.cart-drawer.open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.7,0,.2,1); }
 .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 28px 28px 20px; border-bottom: 3px solid #000; }
 .cart-header h3 { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 32px; }
 .cart-header small { font-size: 14px; color: var(--c-red); margin-left: 6px; }
