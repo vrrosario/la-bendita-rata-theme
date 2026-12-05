@@ -228,6 +228,9 @@
   var swatchHex = {};
   String(T.swatches || '').split(';').forEach(function (p) { var kv = p.trim().split('|'); if (kv.length === 2) swatchHex[kv[0]] = kv[1]; });
   var lastFocus = null;
+  var keyboardMode = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') keyboardMode = true; });
+  document.addEventListener('pointerdown', function () { keyboardMode = false; });
 
   function isSize(name) { name = name.toLowerCase(); return name.indexOf('talla') > -1 || name.indexOf('size') > -1; }
 
@@ -282,7 +285,7 @@
     body.removeAttribute('data-product');
     body.innerHTML = '<p class="qv-loading">…</p>';
     qv.hidden = false; lock(true);
-    var c = $('.qv-close', qv); if (c) c.focus();
+    var c = $('.qv-close', qv); if (c && keyboardMode) c.focus();
     fetch((T.routes.root || '/') + 'products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(renderQuickView)
@@ -291,7 +294,7 @@
   function closeQuickView() {
     var qv = $('#quickView'); if (!qv || qv.hidden) return;
     qv.hidden = true; lock(false);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true, focusVisible: false }); } catch (e) { lastFocus.focus(); } if (!keyboardMode) lastFocus.blur(); }
   }
 
   /* ---------- clics globales ---------- */
