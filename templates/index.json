@@ -14,8 +14,8 @@
       "settings": {
         "image": "shopify://shop_images/hero-desktop_8754ed88-32ba-455e-a459-280c85952efa.webp",
         "image_mobile": "shopify://shop_images/hero-mobile_a8d5e642-1175-44c9-85c2-1855d294c4b3.webp",
-        "video": "shopify://files/videos/magnific_the-printed-illustration-stays-rigid_nVwyU5KYQD.mp4",
-        "video_mobile": "shopify://files/videos/magnific_the-printed-illustration-stays-rigid_huYTWquvqL.mp4",
+        "video": "shopify://files/videos/hero-desktop-video.mp4",
+        "video_mobile": "shopify://files/videos/hero-mobile-video.mp4",
         "image_alt": "Camiseta de La Bendita Rata",
         "heading": "SI TE DA ASCO, ES TUYO.",
         "subheading": "T-shirts feos, humor turbio y una rata endeudada.",
