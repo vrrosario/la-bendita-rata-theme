@@ -44,8 +44,8 @@
         {%- unless product.has_only_default_variant -%}
           {%- for option in product.options_with_values -%}
             {%- assign oi = forloop.index0 -%}
-            <fieldset class="opt{% if oi == size_index %} opt--size{% else %} opt--color{% endif %}" data-opt="{{ oi }}">
-              <legend class="opt-label">{{ option.name }} <span data-opt-value>{{ option.selected_value }}</span></legend>
+            <div role="radiogroup" aria-label="{{ option.name | escape }}" class="opt{% if oi == size_index %} opt--size{% else %} opt--color{% endif %}" data-opt="{{ oi }}">
+              <p class="opt-label">{{ option.name }} <span data-opt-value>{{ option.selected_value }}</span></p>
               <div class="opt-values">
                 {%- for value in option.values -%}
                   {%- if oi == size_index -%}
@@ -56,7 +56,7 @@
                   {%- endif -%}
                 {%- endfor -%}
               </div>
-            </fieldset>
+            </div>
           {%- endfor -%}
         {%- endunless -%}
 

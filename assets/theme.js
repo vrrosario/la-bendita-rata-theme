@@ -256,7 +256,7 @@
         if (size) return '<label class="chip" data-value="' + esc(val) + '">' + r + '<span>' + esc(val) + '</span></label>';
         return '<label class="swatch" data-value="' + esc(val) + '">' + r + '<span class="swatch-dot" style="background:' + (swatchHex[val.toLowerCase()] || '#e6e6e6') + '"></span><span class="swatch-name">' + esc(val) + '</span></label>';
       }).join('');
-      return '<fieldset class="opt ' + (size ? 'opt--size' : 'opt--color') + '" data-opt="' + i + '"><legend class="opt-label">' + esc(name) + ' <span data-opt-value>' + esc(cur) + '</span></legend><div class="opt-values">' + items + '</div></fieldset>';
+      return '<div role="radiogroup" aria-label="' + esc(name) + '" class="opt ' + (size ? 'opt--size' : 'opt--color') + '" data-opt="' + i + '"><p class="opt-label">' + esc(name) + ' <span data-opt-value>' + esc(cur) + '</span></p><div class="opt-values">' + items + '</div></div>';
     }).join('');
 
     body.innerHTML =
