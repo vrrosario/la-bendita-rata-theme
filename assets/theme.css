@@ -189,7 +189,7 @@ input, textarea, select { font: inherit; }
 .pp-info, .qv-info { min-width: 0; max-width: 100%; }
 .pp-grid { display: grid; grid-template-columns: minmax(0, 627px) minmax(0, 593px); gap: 64px; justify-content: center; align-items: start; }
 .gallery { position: sticky; top: 124px; display: flex; flex-direction: column; gap: 16px; }
-.gallery-main { aspect-ratio: 4 / 5; background: #fff; border: 3px solid #000; }
+.gallery-main { aspect-ratio: 1; background: #fff; border: 3px solid #000; }
 .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gallery, .gallery-main, .gallery-thumbs, .thumb { min-width: 0; max-width: 100%; }

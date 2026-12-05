@@ -20,7 +20,7 @@
     <div class="gallery" data-gallery>
       <div class="gallery-main">
         {%- if product.featured_image -%}
-          <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="608" height="760" fetchpriority="high">
+          <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="608" height="608" fetchpriority="high">
         {%- else -%}
           <span class="card-ph"></span>
         {%- endif -%}
