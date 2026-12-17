@@ -2,9 +2,9 @@
   {%- if section.settings.image != blank -%}
     <picture class="hero-media">
       {%- if section.settings.image_mobile != blank -%}
-        <source media="(max-width: 1024px)" srcset="{{ section.settings.image_mobile | image_url: width: 800 }} 800w, {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+        <source media="(max-width: 768px)" srcset="{{ section.settings.image_mobile | image_url: width: 800 }} 800w, {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
       {%- endif -%}
-      <img src="{{ section.settings.image | image_url: width: 1800 }}" srcset="{{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1800 }} 1800w, {{ section.settings.image | image_url: width: 2880 }} 2880w" sizes="100vw" alt="{{ section.settings.image_alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
+      <img src="{{ section.settings.image | image_url: width: 1800 }}" srcset="{{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1800 }} 1800w, {{ section.settings.image | image_url: width: 2880 }} 2880w, {{ section.settings.image | image_url: width: 3840 }} 3840w, {{ section.settings.image | image_url: width: 5120 }} 5120w" sizes="100vw" alt="{{ section.settings.image_alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
     </picture>
   {%- else -%}
     <div class="hero-media hero-media--empty" aria-hidden="true"><span>Sube la foto del hero</span></div>
@@ -14,14 +14,14 @@
     {%- liquid
       if slot == 1
         assign vid = section.settings.video
-        assign vmedia = '(min-width: 1025px)'
+        assign vmedia = '(min-width: 769px)'
         assign maxw = 1920
         if section.settings.video_mobile == blank
           assign vmedia = 'all'
         endif
       else
         assign vid = section.settings.video_mobile
-        assign vmedia = '(max-width: 1024px)'
+        assign vmedia = '(max-width: 768px)'
         assign maxw = 1080
       endif
       assign best_url = ''
@@ -52,7 +52,7 @@
       {%- for block in section.blocks -%}
         {%- if block.settings.image != blank -%}
           <div class="hero-slide" data-hero-slide {{ block.shopify_attributes }}>
-            <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2800 }} 2800w, {{ block.settings.image | image_url: width: 3840 }} 3840w, {{ block.settings.image | image_url: width: 5120 }} 5120w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           </div>
         {%- endif -%}
       {%- endfor -%}

@@ -4,7 +4,8 @@
     {%- if settings.logo != blank -%}
       <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="145" height="56">
     {%- else -%}
-      <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="145" height="56">
+      <img class="logo-on-photo" src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="145" height="56">
+      <img class="logo-on-color" src="{{ 'logo-la-negro.svg' | asset_url }}" alt="" aria-hidden="true" width="145" height="56">
     {%- endif -%}
   </a>
 
