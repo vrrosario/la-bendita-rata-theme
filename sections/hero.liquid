@@ -52,7 +52,7 @@
       {%- for block in section.blocks -%}
         {%- if block.settings.image != blank -%}
           <div class="hero-slide" data-hero-slide {{ block.shopify_attributes }}>
-            <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+            <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           </div>
         {%- endif -%}
       {%- endfor -%}
@@ -78,20 +78,20 @@
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var vids = [].slice.call(root.querySelectorAll("[data-hero-video]"));
       function vid() { return vids.filter(function (v) { var m = v.getAttribute("data-media"); return v.getAttribute("src") && (m === "all" || window.matchMedia(m).matches); })[0]; }
-      var total = imgs.length + 1;
+      var off = vids.length ? 1 : 0, total = imgs.length + off;
       var dots = []; for (var i = 0; i < total; i++) (function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "hero-dot"; b.setAttribute("aria-label", "Diapositiva " + (n + 1) + " de " + total); b.addEventListener("click", function () { go(n); }); dotsEl.appendChild(b); dots.push(b); })(i);
       vids.forEach(function (v) { v.loop = false; v.addEventListener("ended", function () { if (cur === 0 && !paused) go(1); }); });
       function go(n) {
         clearTimeout(timer); cur = (n + total) % total;
-        imgs.forEach(function (el, k) { el.classList.toggle("is-active", k === cur - 1); });
+        imgs.forEach(function (el, k) { el.classList.toggle("is-active", k === cur - off); });
         dots.forEach(function (d, k) { d.classList.toggle("is-active", k === cur); if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
         var v = vid();
-        if (cur === 0) { if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } schedule(v ? 15000 : every); }
+        if (off && cur === 0) { if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } schedule(v ? 15000 : every); }
         else schedule(every);
       }
       function schedule(ms) { if (still || paused || document.hidden) return; timer = setTimeout(function () { go(cur + 1); }, ms); }
       box.parentElement.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
-      box.parentElement.addEventListener("mouseleave", function () { paused = false; if (cur > 0) schedule(every); else { var v = vid(); if (v && v.ended) go(1); else schedule(15000); } });
+      box.parentElement.addEventListener("mouseleave", function () { paused = false; if (cur >= off) schedule(every); else { var v = vid(); if (v && v.ended) go(1); else schedule(15000); } });
       document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else if (!paused) schedule(every); });
       var x0 = null; root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
       root.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
