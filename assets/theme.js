@@ -184,9 +184,13 @@
       }
     }
     if (!show.length) show = thumbs.slice(0, 1);
+    // El mock plano (sin 'lifestyle') va siempre primero; las lifestyle despues.
+    function isLife(t) { return ((t.getAttribute('data-key') || '') + ' ' + (t.getAttribute('data-alt') || '')).indexOf('lifestyle') > -1; }
+    show = show.filter(function (t) { return !isLife(t); }).concat(show.filter(isLife));
     show = show.slice(0, 4);
     thumbs.forEach(function (t) { t.hidden = show.indexOf(t) === -1; });
-    var row = $('[data-gallery-thumbs]', g); if (row) row.hidden = show.length < 2;
+    var row = $('[data-gallery-thumbs]', g);
+    if (row) { show.forEach(function (t) { row.appendChild(t); }); row.hidden = show.length < 2; }
     if (show[0]) setMain(g, show[0]);
   }
 
