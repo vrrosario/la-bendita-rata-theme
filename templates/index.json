@@ -25,61 +25,79 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-01.webp"
+            "image": "shopify://shop_images/hero-v2-01.webp"
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-02.webp"
+            "image": "shopify://shop_images/hero-v2-02.webp"
           }
         },
         "s3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-03.webp"
+            "image": "shopify://shop_images/hero-v2-03.webp"
           }
         },
         "s4": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-04.webp"
+            "image": "shopify://shop_images/hero-v2-04.webp"
           }
         },
         "s5": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-05.webp"
+            "image": "shopify://shop_images/hero-v2-05.webp"
           }
         },
         "s6": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-06.webp"
+            "image": "shopify://shop_images/hero-v2-06.webp"
           }
         },
         "s7": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-07.webp"
+            "image": "shopify://shop_images/hero-v2-07.webp"
           }
         },
         "s8": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-08.webp"
+            "image": "shopify://shop_images/hero-v2-08.webp"
           }
         },
         "s9": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-09.webp"
+            "image": "shopify://shop_images/hero-v2-09.webp"
           }
         },
         "s10": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hero-slider-10.webp"
+            "image": "shopify://shop_images/hero-v2-10.webp"
+          }
+        },
+        "s11": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-v2-11.webp"
+          }
+        },
+        "s12": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-v2-12.webp"
+          }
+        },
+        "s13": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-v2-13.webp"
           }
         }
       },
@@ -93,7 +111,10 @@
         "s7",
         "s8",
         "s9",
-        "s10"
+        "s10",
+        "s11",
+        "s12",
+        "s13"
       ]
     },
     "marquee": {
