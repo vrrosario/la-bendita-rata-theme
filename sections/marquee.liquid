@@ -1,6 +1,6 @@
 <div class="marquee" style="--mq-bg: {{ section.settings.bg }}; --mq-fg: {{ section.settings.text_color }};" data-marquee data-speed="{{ section.settings.speed }}">
-  <span class="visually-hidden">{% render 'default-text', value: section.settings.text, original: '+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+', key: 'home.marquee' %}</span>
-  <div class="marquee-track" aria-hidden="true"><span class="marquee-item">{% render 'default-text', value: section.settings.text, original: '+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+', key: 'home.marquee' %}</span></div>
+  <span class="visually-hidden">{{ section.settings.text }}</span>
+  <div class="marquee-track" aria-hidden="true"><span class="marquee-item">{{ section.settings.text }}</span></div>
 </div>
 
 {% schema %}

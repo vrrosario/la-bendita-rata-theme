@@ -46,29 +46,17 @@
     "update": "Actualizar"
   },
   "home": {
-    "hero_alt": "Camiseta de La Bendita Rata",
-    "hero_title": "SI TE DA ASCO, ES TUYO.",
-    "hero_text": "T-shirts feos, humor turbio y una rata endeudada.",
-    "hero_button": "QUIERO UNO",
     "slide": "Diapositiva",
     "slide_of": "de",
-    "marquee": "+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+",
-    "featured_title": "Todos los t-shirts a $40!!!",
     "see_collection": "VER LA COLECCIÓN",
-    "wallpapers": "Fondos de pantalla",
-    "wallpaper": "Fondo",
-    "download": "DESCARGAR"
+    "wallpaper": "Fondo"
   },
   "footer": {
-    "title": "Suscríbase mi pana",
     "thanks": "¡Gracias, rata! Ya estás dentro.",
     "placeholder": "tu correo, rata",
     "subscribe": "SUSCRIBIRME"
   },
   "contact": {
-    "title": "Dudas o colaboraciones",
-    "subtitle": "¿Pedido perdido, idea loca o quieres trabajar con la rata? Escribe.",
-    "success": "¡Recibido! Te respondo pronto.",
     "name": "Nombre",
     "message": "Mensaje",
     "placeholder": "Suéltalo aquí…",
@@ -84,10 +72,7 @@
     "width": "Ancho",
     "length": "Largo",
     "less": "Menos",
-    "more": "Más",
-    "story": "La historia",
-    "guide": "Guía de tallas (pulgadas)",
-    "best": "Los más vendidos"
+    "more": "Más"
   },
   "pages": {
     "not_found": "Esta página no existe, rata",

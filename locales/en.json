@@ -46,29 +46,17 @@
     "update": "Update"
   },
   "home": {
-    "hero_alt": "La Bendita Rata t-shirt",
-    "hero_title": "IF IT GROSSES YOU OUT, IT’S YOURS.",
-    "hero_text": "Ugly t-shirts, murky humor and a rat in debt.",
-    "hero_button": "I WANT ONE",
     "slide": "Slide",
     "slide_of": "of",
-    "marquee": "+ALL THE MONEY RAISED GOES TO PAYING OFF MY DEBTS+",
-    "featured_title": "All t-shirts $40!!!",
     "see_collection": "SEE THE COLLECTION",
-    "wallpapers": "Wallpapers",
-    "wallpaper": "Wallpaper",
-    "download": "DOWNLOAD"
+    "wallpaper": "Wallpaper"
   },
   "footer": {
-    "title": "Subscribe, homie",
     "thanks": "Thanks, rat! You’re in.",
     "placeholder": "your email, rat",
     "subscribe": "SUBSCRIBE"
   },
   "contact": {
-    "title": "Questions or collabs",
-    "subtitle": "Lost order, crazy idea, or want to work with the rat? Write to me.",
-    "success": "Got it! I’ll get back to you soon.",
     "name": "Name",
     "message": "Message",
     "placeholder": "Let it out here…",
@@ -84,10 +72,7 @@
     "width": "Width",
     "length": "Length",
     "less": "Less",
-    "more": "More",
-    "story": "The story",
-    "guide": "Size guide (inches)",
-    "best": "Best sellers"
+    "more": "More"
   },
   "pages": {
     "not_found": "This page doesn’t exist, rat",

@@ -1,7 +1,7 @@
 {%- assign coll = section.settings.collection -%}
 {%- if coll == blank -%}{%- assign coll = collections['all'] -%}{%- endif -%}
 <section class="shop" id="tienda">
-  {%- if section.settings.heading != blank -%}<h2 class="section-title">{% render 'default-text', value: section.settings.heading, original: 'Todos los t-shirts a $40!!!', key: 'home.featured_title' %}</h2>{%- endif -%}
+  {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
   {%- if coll.products.size > 0 -%}
     <div class="grid">
       {%- for product in coll.products limit: section.settings.limit -%}
@@ -12,7 +12,7 @@
     <p class="empty-note">{{ 'pages.no_products' | t }}</p>
   {%- endif -%}
   {%- if section.settings.button_label != blank -%}
-    <div class="section-cta"><a class="cta" href="{{ coll.url }}">{% render 'default-text', value: section.settings.button_label, original: 'VER LA COLECCIÓN', key: 'home.see_collection' %}</a></div>
+    <div class="section-cta"><a class="cta" href="{{ coll.url }}">{{ section.settings.button_label }}</a></div>
   {%- endif -%}
 </section>
 

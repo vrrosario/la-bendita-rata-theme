@@ -76,14 +76,14 @@
 
       {%- if clean_desc != blank -%}
         <div class="pp-block">
-          <h2 class="pp-h2">{% render 'default-text', value: section.settings.story_title, original: 'La historia', key: 'product.story' %}</h2>
+          <h2 class="pp-h2">{{ section.settings.story_title }}</h2>
           <div class="rte">{{ clean_desc }}</div>
         </div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
         <details class="guide">
-          <summary>{% render 'default-text', value: section.settings.guide_title, original: 'Guía de tallas (pulgadas)', key: 'product.guide' %}</summary>
+          <summary>{{ section.settings.guide_title }}</summary>
           <table class="guide-table">
             <thead><tr><th>{{ 'product.size' | t }}</th><th>{{ 'product.width' | t }}</th><th>{{ 'product.length' | t }}</th></tr></thead>
             <tbody>
@@ -106,7 +106,7 @@
   {%- assign best = section.settings.best_collection -%}
   {%- if best == blank -%}{%- assign best = collections['all'] -%}{%- endif -%}
   <section class="best">
-    <h2 class="section-title">{% render 'default-text', value: section.settings.best_title, original: 'Los más vendidos', key: 'product.best' %}</h2>
+    <h2 class="section-title">{{ section.settings.best_title }}</h2>
     <div class="grid">
       {%- assign shown = 0 -%}
       {%- for p in best.products -%}

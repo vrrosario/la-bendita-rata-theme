@@ -2,7 +2,7 @@
 {%- if template.suffix == 'contact' -%}{%- assign is_contact = true -%}{%- endif -%}
 <footer class="footer{% if is_contact %} footer--compact{% endif %}" id="newsletter">
   {%- unless is_contact -%}
-    {%- if section.settings.heading != blank -%}<h2 class="footer-title">{% render 'default-text', value: section.settings.heading, original: 'Suscríbase mi pana', key: 'footer.title' %}</h2>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="footer-title">{{ section.settings.heading }}</h2>{%- endif -%}
     {%- form 'customer', class: 'footer-form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
       {%- if form.posted_successfully? -%}

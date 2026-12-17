@@ -11,7 +11,11 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "settings": {
+        "title": "Dudas o colaboraciones",
+        "subtitle": "¿Pedido perdido, idea loca o quieres trabajar con la rata? Escribe.",
+        "success": "¡Recibido! Te respondo pronto."
+      }
     }
   },
   "order": [
