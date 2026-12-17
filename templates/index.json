@@ -20,8 +20,55 @@
         "heading": "SI TE DA ASCO, ES TUYO.",
         "subheading": "T-shirts feos, humor turbio y una rata endeudada.",
         "button_label": "QUIERO UNO",
-        "button_link": ""
-      }
+        "button_link": "",
+        "slider_seconds": 5
+      },
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Abre_Los_Ojos_-_Lifestyle_03_-_Banana_Cream.webp"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Finger_up_-_Lifestyle_07_-_Gold.webp"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Retrato_de_La_Rata_-_Lifestyle_05_-_White.webp"
+          }
+        },
+        "s4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Sonrie_Bro_-_Lifestyle_03_-_Light_Olive.webp"
+          }
+        },
+        "s5": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Abre_Los_Ojos_-_Lifestyle_01_-_Royal_Pine.webp"
+          }
+        },
+        "s6": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Finger_up_-_Lifestyle_28_-_Gold.webp"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
     },
     "marquee": {
       "type": "marquee",

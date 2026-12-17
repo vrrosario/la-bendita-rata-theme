@@ -368,3 +368,20 @@ body.is-locked { overflow: hidden; }
 
 /* imágenes cuadradas: la foto se ajusta al marco sin desbordarlo (Safari no resuelve height:100% en cajas con aspect-ratio) */
 .gallery-main img, .gallery-main svg, .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- hero con slider de fotos (a pantalla completa, tras el vídeo) ---------- */
+.hero-slider { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.hero-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.5), rgba(0,0,0,0) 65%); }
+.hero--slider .hero-scrim { z-index: 1; }
+.hero-dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; display: flex; justify-content: center; gap: 2px; }
+.hero-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid #000; box-sizing: border-box; transition: background .2s, transform .2s; }
+.hero-dot.is-active::before { background: var(--c-red); transform: scale(1.25); }
+.hero-dot:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
+@media (max-width: 1024px) {
+  .hero-slide img { object-position: center 25%; }
+  .hero-slide::after { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+}

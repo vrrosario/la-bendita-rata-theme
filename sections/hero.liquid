@@ -1,4 +1,4 @@
-<section class="hero">
+<section class="hero{% if section.blocks.size > 0 %} hero--slider{% endif %}">
   {%- if section.settings.image != blank -%}
     <picture class="hero-media">
       {%- if section.settings.image_mobile != blank -%}
@@ -46,7 +46,20 @@
       <video class="hero-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-hero-video data-media="{{ vmedia }}" data-src="{{ best_url }}"></video>
     {%- endif -%}
   {%- endfor -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="hero-slider" data-hero-slider data-interval="{{ section.settings.slider_seconds | default: 5 | times: 1000 }}" role="group" aria-roledescription="carousel" aria-label="{{ section.settings.image_alt | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image != blank -%}
+          <div class="hero-slide" data-hero-slide {{ block.shopify_attributes }}>
+            <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
   <div class="hero-scrim" aria-hidden="true"></div>
+  {%- if section.blocks.size > 0 -%}<div class="hero-dots" data-hero-dots></div>{%- endif -%}
 
   <div class="hero-copy">
     {%- if section.settings.heading != blank -%}<h1 class="hero-title">{{ section.settings.heading }}</h1>{%- endif -%}
@@ -55,6 +68,37 @@
       <a class="cta hero-cta" href="{% if section.settings.button_link != blank %}{{ section.settings.button_link }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{{ section.settings.button_label }}</a>
     {%- endif -%}
   </div>
+  {%- if section.blocks.size > 0 -%}
+  <script>
+    (function () {
+      var root = document.currentScript.parentElement, box = root.querySelector("[data-hero-slider]"); if (!box) return;
+      var imgs = [].slice.call(box.querySelectorAll("[data-hero-slide]")); if (!imgs.length) return;
+      var dotsEl = root.querySelector("[data-hero-dots]"), cur = 0, timer = null, paused = false;
+      var every = parseInt(box.getAttribute("data-interval"), 10) || 5000;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var vids = [].slice.call(root.querySelectorAll("[data-hero-video]"));
+      function vid() { return vids.filter(function (v) { var m = v.getAttribute("data-media"); return v.getAttribute("src") && (m === "all" || window.matchMedia(m).matches); })[0]; }
+      var total = imgs.length + 1;
+      var dots = []; for (var i = 0; i < total; i++) (function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "hero-dot"; b.setAttribute("aria-label", "Diapositiva " + (n + 1) + " de " + total); b.addEventListener("click", function () { go(n); }); dotsEl.appendChild(b); dots.push(b); })(i);
+      vids.forEach(function (v) { v.loop = false; v.addEventListener("ended", function () { if (cur === 0 && !paused) go(1); }); });
+      function go(n) {
+        clearTimeout(timer); cur = (n + total) % total;
+        imgs.forEach(function (el, k) { el.classList.toggle("is-active", k === cur - 1); });
+        dots.forEach(function (d, k) { d.classList.toggle("is-active", k === cur); if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+        var v = vid();
+        if (cur === 0) { if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } schedule(v ? 15000 : every); }
+        else schedule(every);
+      }
+      function schedule(ms) { if (still || paused || document.hidden) return; timer = setTimeout(function () { go(cur + 1); }, ms); }
+      box.parentElement.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
+      box.parentElement.addEventListener("mouseleave", function () { paused = false; if (cur > 0) schedule(every); else { var v = vid(); if (v && v.ended) go(1); else schedule(15000); } });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else if (!paused) schedule(every); });
+      var x0 = null; root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+      go(0);
+    })();
+  </script>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -63,6 +107,9 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Foto ordenador" },
     { "type": "image_picker", "id": "image_mobile", "label": "Foto móvil" },
+    { "type": "header", "content": "Slider de fotos" },
+    { "type": "paragraph", "content": "Primero se ve el vídeo (si lo hay) y después pasan las fotos de los bloques, a pantalla completa. Quita todos los bloques para volver al hero normal." },
+    { "type": "range", "id": "slider_seconds", "label": "Segundos por foto", "min": 3, "max": 10, "step": 1, "default": 5 },
     { "type": "header", "content": "Vídeo (opcional)" },
     { "type": "paragraph", "content": "La foto se ve mientras el vídeo carga y si el visitante tiene activado reducir movimiento." },
     { "type": "video", "id": "video", "label": "Vídeo ordenador" },
@@ -72,6 +119,9 @@
     { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "T-shirts feos, humor turbio y una rata endeudada." },
     { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "QUIERO UNO" },
     { "type": "url", "id": "button_link", "label": "Enlace del botón" }
+  ],
+  "blocks": [
+    { "type": "slide", "name": "Foto del slider", "limit": 10, "settings": [ { "type": "image_picker", "id": "image", "label": "Foto" } ] }
   ],
   "presets": [{ "name": "Hero" }]
 }
