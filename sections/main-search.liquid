@@ -1,9 +1,9 @@
 <section class="shop shop--page">
-  <h1 class="section-title">Buscar</h1>
+  <h1 class="section-title">{{ 'pages.search' | t }}</h1>
   <form action="{{ routes.search_url }}" method="get" class="search-form" role="search">
-    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Busca una pieza" aria-label="Buscar">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'pages.search_placeholder' | t }}" aria-label="{{ 'pages.search' | t }}">
     <input type="hidden" name="type" value="product">
-    <button type="submit" class="cta">BUSCAR</button>
+    <button type="submit" class="cta">{{ 'pages.search_button' | t }}</button>
   </form>
   {%- if search.performed -%}
     {%- if search.results.size > 0 -%}
@@ -13,7 +13,7 @@
         {%- endfor -%}
       </div>
     {%- else -%}
-      <p class="empty-note">No hay resultados para «{{ search.terms | escape }}».</p>
+      <p class="empty-note">{{ 'pages.no_results' | t }} «{{ search.terms | escape }}».</p>
     {%- endif -%}
   {%- endif -%}
 </section>

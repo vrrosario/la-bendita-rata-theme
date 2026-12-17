@@ -96,18 +96,15 @@ input, textarea, select { font: inherit; }
 .hero-title { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: clamp(40px, 5.28vw, 76px); line-height: 1; }
 .hero-sub { font-size: clamp(18px, 1.67vw, 24px); line-height: 1.2; margin-top: clamp(20px, 2.5vw, 36px); }
 .hero-cta { margin-top: 32px; }
-@media (max-width: 768px) {
-  .hero { height: clamp(460px, 102vw, calc(100svh - 120px)); align-items: flex-start; }
+@media (max-width: 480px) {
+  .hero { height: clamp(460px, 102vw, calc(100svh - 120px)); align-items: flex-end; }
   .hero-media img, .hero-video { object-position: center bottom; }
-  .hero-copy { width: 100%; max-width: none; margin: 0; padding: 110px 24px 0; }
+  .hero-copy { width: 100%; max-width: none; margin: 0; padding: 0 24px 60px; }
   .hero-title { font-size: clamp(32px, 5vw, 48px); }
   .hero-sub { font-size: clamp(16px, 2.2vw, 20px); margin-top: 20px; }
   .hero-cta { display: flex; width: 100%; margin-top: 24px; }
 }
-@media (min-width: 601px) and (max-width: 768px) {
-  .hero-media img { object-fit: contain; object-position: center bottom; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
-}
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .hero { height: clamp(460px, 159vw, calc(100svh - 120px)); }
   .hero-title { font-size: calc((100vw - 48px) / 7); line-height: 1; }
 }
@@ -381,9 +378,9 @@ body.is-locked { overflow: hidden; }
 .hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid #000; box-sizing: border-box; transition: background .2s, transform .2s; }
 .hero-dot.is-active::before { background: var(--c-red); transform: scale(1.25); }
 .hero-dot:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .hero-slide img { object-position: center 25%; }
-  .hero-slide::after { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+  .hero-slide::after { background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 60%); }
 }
 
 /* ---------- logo: LA blanco sobre fotos, LA negro sobre fondos azules ---------- */
@@ -399,4 +396,16 @@ body.is-locked { overflow: hidden; }
   .hero-title { font-size: clamp(76px, 4.2vw, 120px); }
   .hero-sub { font-size: clamp(24px, 1.25vw, 32px); }
   .hero-cta { margin-top: 40px; }
+}
+
+/* ---------- selector de idioma ES / EN ---------- */
+.lang { display: flex; align-items: center; gap: 2px; margin-right: 12px; font-family: 'Lilita One', sans-serif; font-size: 18px; line-height: 1; color: #fff; }
+.lang a { padding: 14px 5px; color: #fff; opacity: .7; }
+.lang a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+@media (hover: hover) { .lang a:hover { opacity: 1; color: var(--c-red); } }
+@media (max-width: 768px) { .lang { margin-right: 6px; } }
+
+/* ---------- hero entre 481 y 900 px: mismo diseño que escritorio, ajustado al ancho ---------- */
+@media (min-width: 481px) and (max-width: 900px) {
+  .hero-title { font-size: clamp(32px, 5.28vw, 76px); }
 }

@@ -28,7 +28,7 @@
       <div class="gallery-thumbs" data-gallery-thumbs>
         {%- for image in product.images -%}
           {%- assign key = image.src | split: '?' | first | split: '/' | last | downcase -%}
-          <button type="button" class="thumb" data-key="{{ key }}" data-alt="{{ image.alt | downcase | escape }}" data-large="{{ image | image_url: width: 1200 }}" aria-label="Foto {{ forloop.index }}">
+          <button type="button" class="thumb" data-key="{{ key }}" data-alt="{{ image.alt | downcase | escape }}" data-large="{{ image | image_url: width: 1200 }}" aria-label="{{ 'product.photo' | t }} {{ forloop.index }}">
             <img src="{{ image | image_url: width: 300, height: 300, crop: 'center' }}" alt="" width="144" height="144" loading="lazy">
           </button>
         {%- endfor -%}
@@ -44,8 +44,11 @@
         {%- unless product.has_only_default_variant -%}
           {%- for option in product.options_with_values -%}
             {%- assign oi = forloop.index0 -%}
-            <div role="radiogroup" aria-label="{{ option.name | escape }}" class="opt{% if oi == size_index %} opt--size{% else %} opt--color{% endif %}" data-opt="{{ oi }}">
-              <p class="opt-label">{{ option.name }} <span data-opt-value>{{ option.selected_value }}</span></p>
+            {%- assign opt_name = option.name -%}
+            {%- assign opt_key = option.name | downcase | strip -%}
+            {%- if oi == size_index -%}{%- assign opt_name = 'product.size' | t -%}{%- elsif opt_key == 'color' -%}{%- assign opt_name = 'product.color' | t -%}{%- endif -%}
+            <div role="radiogroup" aria-label="{{ opt_name | escape }}" class="opt{% if oi == size_index %} opt--size{% else %} opt--color{% endif %}" data-opt="{{ oi }}">
+              <p class="opt-label">{{ opt_name }} <span data-opt-value>{{ option.selected_value }}</span></p>
               <div class="opt-values">
                 {%- for value in option.values -%}
                   {%- if oi == size_index -%}
@@ -62,9 +65,9 @@
 
         <div class="buy-row">
           <div class="qty">
-            <button type="button" data-qty="-1" aria-label="Menos">−</button>
-            <input type="number" name="quantity" value="1" min="1" aria-label="Cantidad">
-            <button type="button" data-qty="1" aria-label="Más">+</button>
+            <button type="button" data-qty="-1" aria-label="{{ 'product.less' | t }}">−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'cart.quantity' | t }}">
+            <button type="button" data-qty="1" aria-label="{{ 'product.more' | t }}">+</button>
           </div>
           <button type="submit" class="cta buy-btn" data-buy-btn{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}{{ 'general.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</button>
         </div>
@@ -73,16 +76,16 @@
 
       {%- if clean_desc != blank -%}
         <div class="pp-block">
-          <h2 class="pp-h2">{{ section.settings.story_title }}</h2>
+          <h2 class="pp-h2">{% render 'default-text', value: section.settings.story_title, original: 'La historia', key: 'product.story' %}</h2>
           <div class="rte">{{ clean_desc }}</div>
         </div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
         <details class="guide">
-          <summary>{{ section.settings.guide_title }}</summary>
+          <summary>{% render 'default-text', value: section.settings.guide_title, original: 'Guía de tallas (pulgadas)', key: 'product.guide' %}</summary>
           <table class="guide-table">
-            <thead><tr><th>Talla</th><th>Ancho</th><th>Largo</th></tr></thead>
+            <thead><tr><th>{{ 'product.size' | t }}</th><th>{{ 'product.width' | t }}</th><th>{{ 'product.length' | t }}</th></tr></thead>
             <tbody>
               {%- for block in section.blocks -%}
                 {%- assign row = block.settings.size | downcase | prepend: '|' | append: '|' -%}
@@ -103,7 +106,7 @@
   {%- assign best = section.settings.best_collection -%}
   {%- if best == blank -%}{%- assign best = collections['all'] -%}{%- endif -%}
   <section class="best">
-    <h2 class="section-title">{{ section.settings.best_title }}</h2>
+    <h2 class="section-title">{% render 'default-text', value: section.settings.best_title, original: 'Los más vendidos', key: 'product.best' %}</h2>
     <div class="grid">
       {%- assign shown = 0 -%}
       {%- for p in best.products -%}
@@ -113,7 +116,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <div class="section-cta"><a class="cta cta--white" href="{{ best.url }}">VER LA COLECCIÓN</a></div>
+    <div class="section-cta"><a class="cta cta--white" href="{{ best.url }}">{{ 'home.see_collection' | t }}</a></div>
   </section>
 {%- endif -%}
 

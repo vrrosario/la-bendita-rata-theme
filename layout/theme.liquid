@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  {% render 'lang-detect' %}
   <meta name="theme-color" content="{{ settings.color_teal }}">
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}
@@ -68,7 +69,11 @@
         addToCart: {{ 'general.add_to_cart' | t | json }},
         adding: {{ 'general.adding' | t | json }},
         addedBtn: {{ 'general.added_button' | t | json }},
-        unavailable: {{ 'general.unavailable' | t | json }}
+        unavailable: {{ 'general.unavailable' | t | json }},
+        photo: {{ 'product.photo' | t | json }},
+        details: {{ 'product.details' | t | json }},
+        color: {{ 'product.color' | t | json }},
+        size: {{ 'product.size' | t | json }}
       }
     };
   </script>

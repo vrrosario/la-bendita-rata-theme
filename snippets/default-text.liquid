@@ -1,0 +1,6 @@
+{%- comment -%}
+  Texto del editor con traducción. Si el texto sigue siendo el original en español, sale el de locales/ (es o en).
+  Si lo cambias en el editor, sale lo que hayas escrito (y su traducción, si la pones en Translate & Adapt).
+  Uso: {% render 'default-text', value: section.settings.heading, original: 'Texto en español', key: 'footer.title' %}
+{%- endcomment -%}
+{%- if value == original -%}{{ key | t }}{%- else -%}{{ value }}{%- endif -%}

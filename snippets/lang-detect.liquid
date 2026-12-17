@@ -1,0 +1,40 @@
+{%- comment -%}
+  Elige idioma al entrar: 1) ?lang=es|en  2) lo que eligió antes con ES / EN  3) idioma del navegador
+  4) zona horaria: España o Latinoamérica en español, el resto en inglés.
+  Solo redirige desde las páginas en el idioma principal: un enlace directo a /en/... se respeta. Los buscadores no se redirigen.
+{%- endcomment -%}
+{%- if localization.available_languages.size > 1 and request.design_mode == false -%}
+<script>
+(function () {
+  var roots = { {%- for l in localization.available_languages -%}{{ l.iso_code | json }}: {{ l.root_url | json }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+  var cur = {{ localization.language.iso_code | json }}, primary = {{ localization.language.primary | json }};
+  if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|preview/i.test(navigator.userAgent || '')) return;
+  function go(to) {
+    var base = roots[cur] === '/' ? '' : roots[cur], path = location.pathname.slice(base.length);
+    if (path === '/') path = '';
+    var q = location.search.replace(/([?&])lang=[a-z]{2}(&|$)/i, function (m, a, b) { return b ? a : ''; }).replace(/[?&]$/, '');
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(((roots[to] === '/' ? '' : roots[to]) + path || '/') + q + location.hash);
+  }
+  var m = location.search.match(/[?&]lang=([a-z]{2})\b/i), want = m && m[1].toLowerCase();
+  if (want && roots[want]) {
+    try { localStorage.setItem('lbr-lang', want); } catch (e) {}
+    if (want !== cur) go(want);
+    return;
+  }
+  if (!primary) return;
+  var saved = null;
+  try { saved = localStorage.getItem('lbr-lang'); } catch (e) {}
+  var pick = roots[saved] ? saved : null;
+  if (!pick) {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length && !pick; i++) { var c = String(list[i]).toLowerCase().slice(0, 2); if (roots[c]) pick = c; }
+  }
+  if (!pick) {
+    var es = /^(Europe\/Madrid|Atlantic\/Canary|Africa\/(Ceuta|Malabo)|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico|Bogota|Caracas|Lima|Guayaquil|La_Paz|Santiago|Punta_Arenas|Asuncion|Montevideo|Argentina\/.+|Buenos_Aires|Cordoba)|Pacific\/(Galapagos|Easter))$/;
+    try { pick = es.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'es' : 'en'; } catch (e) {}
+  }
+  if (pick && pick !== cur && roots[pick]) go(pick);
+})();
+</script>
+{%- endif -%}

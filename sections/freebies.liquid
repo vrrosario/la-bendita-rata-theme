@@ -1,16 +1,16 @@
 <section class="freebies" id="fondos">
-  {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- if section.settings.heading != blank -%}<h2 class="section-title">{% render 'default-text', value: section.settings.heading, original: 'Fondos de pantalla', key: 'home.wallpapers' %}</h2>{%- endif -%}
   <div class="freebies-grid">
     {%- for block in section.blocks -%}
       <figure class="freebie" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" width="252" height="448" loading="lazy">
           <a class="freebie-dl" href="{{ block.settings.image | image_url: width: 3000 }}" data-download="{{ block.settings.title | default: 'fondo' | handleize }}">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>{{ section.settings.button_label }}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>{% render 'default-text', value: section.settings.button_label, original: 'DESCARGAR', key: 'home.download' %}
           </a>
         {%- else -%}
-          <div class="freebie-ph"><span>Fondo {{ forloop.index }}</span></div>
-          <span class="freebie-dl is-off">{{ section.settings.button_label }}</span>
+          <div class="freebie-ph"><span>{{ 'home.wallpaper' | t }} {{ forloop.index }}</span></div>
+          <span class="freebie-dl is-off">{% render 'default-text', value: section.settings.button_label, original: 'DESCARGAR', key: 'home.download' %}</span>
         {%- endif -%}
       </figure>
     {%- endfor -%}

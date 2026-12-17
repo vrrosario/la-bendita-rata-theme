@@ -1,16 +1,16 @@
 {%- if template.suffix == 'contact' -%}
   <section class="contact">
-    <h1 class="contact-title">{{ section.settings.title }}</h1>
-    {%- if section.settings.subtitle != blank -%}<p class="contact-sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    <h1 class="contact-title">{% render 'default-text', value: section.settings.title, original: 'Dudas o colaboraciones', key: 'contact.title' %}</h1>
+    {%- if section.settings.subtitle != blank -%}<p class="contact-sub">{% render 'default-text', value: section.settings.subtitle, original: '¿Pedido perdido, idea loca o quieres trabajar con la rata? Escribe.', key: 'contact.subtitle' %}</p>{%- endif -%}
     {%- form 'contact', class: 'contact-form' -%}
-      {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{{ section.settings.success }}</p>{%- endif -%}
+      {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{% render 'default-text', value: section.settings.success, original: '¡Recibido! Te respondo pronto.', key: 'contact.success' %}</p>{%- endif -%}
       {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
       <div class="field-row">
-        <label class="field"><span>Nombre</span><input type="text" name="contact[name]" autocomplete="name" required></label>
+        <label class="field"><span>{{ 'contact.name' | t }}</span><input type="text" name="contact[name]" autocomplete="name" required></label>
         <label class="field"><span>Email</span><input type="email" name="contact[email]" autocomplete="email" required></label>
       </div>
-      <label class="field"><span>Mensaje</span><textarea name="contact[body]" rows="6" placeholder="Suéltalo aquí…" required></textarea></label>
-      <button type="submit" class="cta">ENVIAR</button>
+      <label class="field"><span>{{ 'contact.message' | t }}</span><textarea name="contact[body]" rows="6" placeholder="{{ 'contact.placeholder' | t }}" required></textarea></label>
+      <button type="submit" class="cta">{{ 'contact.send' | t }}</button>
     {%- endform -%}
   </section>
 {%- else -%}

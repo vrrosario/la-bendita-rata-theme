@@ -1,17 +1,17 @@
 <section class="page">
-  <h1 class="section-title">Tu Carrito</h1>
+  <h1 class="section-title">{{ 'cart.title' | t }}</h1>
 
   {%- if cart.empty -%}
     <div class="cart-empty" style="text-align:left;padding:20px 0;">
-      <h4>Carrito vacío, rata</h4>
-      <p style="margin-left:0;">Aún no has metido nada. Date una vuelta por las piezas y elige tu favorita.</p>
-      <a href="{{ routes.all_products_collection_url }}" class="cta">VER PIEZAS</a>
+      <h4>{{ 'cart.empty_title' | t }}</h4>
+      <p style="margin-left:0;">{{ 'cart.empty_text' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="cta">{{ 'cart.see_pieces' | t }}</a>
     </div>
   {%- else -%}
     <form action="{{ routes.cart_url }}" method="post" id="cart-page-form">
       <table class="cart-page-table">
         <thead>
-          <tr><th>Producto</th><th>Cantidad</th><th style="text-align:right">Total</th></tr>
+          <tr><th>{{ 'cart.product' | t }}</th><th>{{ 'cart.quantity' | t }}</th><th style="text-align:right">{{ 'cart.total' | t }}</th></tr>
         </thead>
         <tbody>
           {%- for item in cart.items -%}
@@ -27,12 +27,12 @@
                       <div class="ci-opts">{{ item.variant.title }}</div>
                     {%- endunless -%}
                     <div>{{ item.final_price | money }}</div>
-                    <a href="{{ item.url_to_remove }}" class="cart-item-remove" style="display:inline-block">Quitar</a>
+                    <a href="{{ item.url_to_remove }}" class="cart-item-remove" style="display:inline-block">{{ 'cart.remove' | t }}</a>
                   </div>
                 </div>
               </td>
               <td>
-                <input class="cart-page-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Cantidad">
+                <input class="cart-page-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.quantity' | t }}">
               </td>
               <td style="text-align:right"><span class="cart-item-price">{{ item.final_line_price | money }}</span></td>
             </tr>
@@ -42,11 +42,11 @@
 
       <div class="cart-page-foot">
         <div class="cart-page-totals">
-          <div class="cart-total"><span>TOTAL</span><b>{{ cart.total_price | money }}</b></div>
-          <div class="cart-line" style="margin-top:10px">Envío e impuestos se calculan al pagar.</div>
+          <div class="cart-total"><span>{{ 'cart.total' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
+          <div class="cart-line" style="margin-top:10px">{{ 'cart.taxes_note' | t }}</div>
           <div class="cart-page-actions">
-            <button type="submit" name="update">Actualizar</button>
-            <button type="submit" name="checkout">Pagar ahora</button>
+            <button type="submit" name="update">{{ 'cart.update' | t }}</button>
+            <button type="submit" name="checkout">{{ 'cart.pay_now' | t }}</button>
           </div>
         </div>
       </div>

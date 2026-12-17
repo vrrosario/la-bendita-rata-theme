@@ -2,7 +2,7 @@
 <div class="cart-backdrop" id="cartBackdrop" data-cart-close></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="{{ 'general.cart' | t }}" aria-hidden="true">
   <div class="cart-header">
-    <h3>Tu Carrito {% if cart.item_count > 0 %}<small>({{ cart.item_count }})</small>{% endif %}</h3>
+    <h3>{{ 'cart.title' | t }} {% if cart.item_count > 0 %}<small>({{ cart.item_count }})</small>{% endif %}</h3>
     <button type="button" class="cart-close" data-cart-close aria-label="{{ 'general.close' | t }}">&times;</button>
   </div>
 
@@ -10,9 +10,9 @@
     {%- if cart.empty -%}
       <div class="cart-empty">
         <div class="ce-rat">🐀</div>
-        <h4>Carrito vacío, rata</h4>
-        <p>Aún no has metido nada. Date una vuelta por las piezas y elige tu favorita.</p>
-        <a href="{{ routes.all_products_collection_url }}" class="cta">VER PIEZAS</a>
+        <h4>{{ 'cart.empty_title' | t }}</h4>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="cta">{{ 'cart.see_pieces' | t }}</a>
       </div>
     {%- else -%}
       {%- for item in cart.items -%}
@@ -35,7 +35,7 @@
           </div>
           <div class="cart-item-right">
             <div class="cart-item-price">{{ item.final_line_price | money }}</div>
-            <button type="button" class="cart-item-remove" data-cart-qty="{{ item.key }}" data-qty="0">Quitar</button>
+            <button type="button" class="cart-item-remove" data-cart-qty="{{ item.key }}" data-qty="0">{{ 'cart.remove' | t }}</button>
           </div>
         </div>
       {%- endfor -%}
@@ -44,11 +44,11 @@
 
   {%- unless cart.empty -%}
     <div class="cart-footer">
-      <div class="cart-line"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
-      <div class="cart-line"><span>Envío</span><span>Calculado al pagar</span></div>
-      <div class="cart-total"><span>TOTAL</span><b>{{ cart.total_price | money }}</b></div>
+      <div class="cart-line"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+      <div class="cart-line"><span>{{ 'cart.shipping' | t }}</span><span>{{ 'cart.at_checkout' | t }}</span></div>
+      <div class="cart-total"><span>{{ 'cart.total' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
       <form action="{{ routes.cart_url }}" method="post">
-        <button type="submit" name="checkout" class="cart-checkout-btn">PAGAR AHORA</button>
+        <button type="submit" name="checkout" class="cart-checkout-btn">{{ 'cart.pay_now' | t | upcase }}</button>
       </form>
     </div>
   {%- endunless -%}

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "skip_to_content": "Saltar al contenido",
@@ -12,5 +21,86 @@
     "added_button": "¡Añadido!",
     "unavailable": "No disponible",
     "cart_empty": "Carrito vacío"
+  },
+  "header": {
+    "nav_label": "Principal",
+    "home": "Inicio",
+    "products": "Productos",
+    "contact": "Contáctame",
+    "language": "Idioma"
+  },
+  "cart": {
+    "title": "Tu Carrito",
+    "empty_title": "Carrito vacío, rata",
+    "empty_text": "Aún no has metido nada. Date una vuelta por las piezas y elige tu favorita.",
+    "see_pieces": "VER PIEZAS",
+    "remove": "Quitar",
+    "subtotal": "Subtotal",
+    "shipping": "Envío",
+    "at_checkout": "Calculado al pagar",
+    "total": "Total",
+    "pay_now": "Pagar ahora",
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "taxes_note": "Envío e impuestos se calculan al pagar.",
+    "update": "Actualizar"
+  },
+  "home": {
+    "hero_alt": "Camiseta de La Bendita Rata",
+    "hero_title": "SI TE DA ASCO, ES TUYO.",
+    "hero_text": "T-shirts feos, humor turbio y una rata endeudada.",
+    "hero_button": "QUIERO UNO",
+    "slide": "Diapositiva",
+    "slide_of": "de",
+    "marquee": "+EL DINERO RECAUDADO SERÁ PARA PAGAR MIS DEUDAS+",
+    "featured_title": "Todos los t-shirts a $40!!!",
+    "see_collection": "VER LA COLECCIÓN",
+    "wallpapers": "Fondos de pantalla",
+    "wallpaper": "Fondo",
+    "download": "DESCARGAR"
+  },
+  "footer": {
+    "title": "Suscríbase mi pana",
+    "thanks": "¡Gracias, rata! Ya estás dentro.",
+    "placeholder": "tu correo, rata",
+    "subscribe": "SUSCRIBIRME"
+  },
+  "contact": {
+    "title": "Dudas o colaboraciones",
+    "subtitle": "¿Pedido perdido, idea loca o quieres trabajar con la rata? Escribe.",
+    "success": "¡Recibido! Te respondo pronto.",
+    "name": "Nombre",
+    "message": "Mensaje",
+    "placeholder": "Suéltalo aquí…",
+    "send": "ENVIAR"
+  },
+  "product": {
+    "take_it": "ME LO LLEVO",
+    "quick_view": "Compra rápida",
+    "details": "Ver todos los detalles",
+    "photo": "Foto",
+    "color": "Color",
+    "size": "Talla",
+    "width": "Ancho",
+    "length": "Largo",
+    "less": "Menos",
+    "more": "Más",
+    "story": "La historia",
+    "guide": "Guía de tallas (pulgadas)",
+    "best": "Los más vendidos"
+  },
+  "pages": {
+    "not_found": "Esta página no existe, rata",
+    "back_home": "VOLVER AL INICIO",
+    "no_products": "No hay productos publicados en la tienda online.",
+    "no_pieces": "Todavía no hay piezas aquí. Vuelve pronto, rata.",
+    "collections": "Colecciones",
+    "search": "Buscar",
+    "search_placeholder": "Busca una pieza",
+    "search_button": "BUSCAR",
+    "no_results": "No hay resultados para",
+    "coming_soon": "Tienda en construcción",
+    "password": "Contraseña",
+    "enter": "Entrar"
   }
 }

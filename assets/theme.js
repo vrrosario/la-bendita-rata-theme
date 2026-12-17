@@ -28,6 +28,8 @@
     t.textContent = msg; t.classList.add('is-on');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2400);
   }
+  // '/' en español, '/en/' en inglés
+  function rootPath() { return String(T.routes.root || '/').replace(/\/*$/, '/'); }
   function lock(on) { document.body.classList.toggle('is-locked', !!on); }
 
   /* ---------- loader: una vez por sesión, ~1.5 s ---------- */
@@ -274,12 +276,13 @@
 
     var thumbs = p.images.map(function (url, i) {
       var key = fileKey(url);
-      return '<button type="button" class="thumb" data-key="' + esc(key) + '" data-alt="' + esc(alts[key] || '') + '" data-large="' + esc(sized(url, 900)) + '" aria-label="Foto ' + (i + 1) + '"><img src="' + esc(sized(url, 200)) + '" alt="" width="91" height="91" loading="lazy"></button>';
+      return '<button type="button" class="thumb" data-key="' + esc(key) + '" data-alt="' + esc(alts[key] || '') + '" data-large="' + esc(sized(url, 900)) + '" aria-label="' + esc(T.strings.photo) + ' ' + (i + 1) + '"><img src="' + esc(sized(url, 200)) + '" alt="" width="91" height="91" loading="lazy"></button>';
     }).join('');
 
     var single = vs.length === 1 && /^default/i.test(vs[0].title);
     var opts = single ? '' : p.options.map(function (o, i) {
       var name = typeof o === 'string' ? o : o.name;
+      var label = isSize(name) ? T.strings.size : (name.toLowerCase() === 'color' ? T.strings.color : name);
       var values = o.values || vs.map(function (v) { return v['option' + (i + 1)]; }).filter(function (x, j, a) { return a.indexOf(x) === j; });
       var size = isSize(name), cur = first['option' + (i + 1)];
       var items = values.map(function (val) {
@@ -287,7 +290,7 @@
         if (size) return '<button type="button" class="chip"' + a + '><span>' + esc(val) + '</span></button>';
         return '<button type="button" class="swatch"' + a + '><span class="swatch-dot" style="background:' + (swatchHex[val.toLowerCase()] || '#e6e6e6') + '"></span><span class="swatch-name">' + esc(val) + '</span></button>';
       }).join('');
-      return '<div role="radiogroup" aria-label="' + esc(name) + '" class="opt ' + (size ? 'opt--size' : 'opt--color') + '" data-opt="' + i + '"><p class="opt-label">' + esc(name) + ' <span data-opt-value>' + esc(cur) + '</span></p><div class="opt-values">' + items + '</div></div>';
+      return '<div role="radiogroup" aria-label="' + esc(label) + '" class="opt ' + (size ? 'opt--size' : 'opt--color') + '" data-opt="' + i + '"><p class="opt-label">' + esc(label) + ' <span data-opt-value>' + esc(cur) + '</span></p><div class="opt-values">' + items + '</div></div>';
     }).join('');
 
     body.innerHTML =
@@ -303,7 +306,7 @@
           '<button type="submit" class="cta buy-btn" data-buy-btn>' + esc(T.strings.addToCart) + '</button>' +
           '<p class="form-msg" data-form-msg role="alert"></p>' +
         '</form>' +
-        '<a class="qv-more" href="' + esc(String(p.url).split('?')[0]) + '">Ver todos los detalles →</a>' +
+        '<a class="qv-more" href="' + esc(rootPath() + 'products/' + p.handle) + '">' + esc(T.strings.details) + ' →</a>' +
       '</div>' +
       '<script type="application/json" data-variants>' + JSON.stringify(vs).replace(/</g, '\\u003c') + '<\/script>';
     body.setAttribute('data-product', '');
@@ -317,10 +320,10 @@
     body.innerHTML = '<p class="qv-loading">…</p>';
     qv.hidden = false; lock(true);
     var c = $('.qv-close', qv); if (c && keyboardMode) c.focus();
-    fetch((T.routes.root || '/') + 'products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
+    fetch(rootPath() + 'products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(renderQuickView)
-      .catch(function () { window.location.href = (T.routes.root || '/') + 'products/' + handle; });
+      .catch(function () { window.location.href = rootPath() + 'products/' + handle; });
   }
   function closeQuickView() {
     var qv = $('#quickView'); if (!qv || qv.hidden) return;
@@ -370,6 +373,15 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeQuickView(); closeCart(); closeMenu(); }
+  });
+
+  /* ---------- idioma: recuerda lo que elige el visitante ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-lang]'); if (!a) return;
+    try { localStorage.setItem('lbr-lang', a.getAttribute('data-lang')); } catch (err) {}
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    window.location.href = a.getAttribute('href') + window.location.search.replace(/[?&]lang=[a-z]{2}/i, '').replace(/^&/, '?') + window.location.hash;
   });
 
   /* ---------- arranque ---------- */

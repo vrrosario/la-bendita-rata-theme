@@ -9,17 +9,18 @@
     {%- endif -%}
   </a>
 
-  <nav class="header-nav" aria-label="Principal">
+  <nav class="header-nav" aria-label="{{ 'header.nav_label' | t }}">
     {%- if menu.links.size > 0 -%}
       {%- for link in menu.links -%}<a href="{{ link.url }}">{% render 'menu-title', title: link.title %}</a>{%- endfor -%}
     {%- else -%}
-      <a href="{{ routes.root_url }}">Inicio</a>
-      <a href="{{ routes.all_products_collection_url }}">Productos</a>
-      <a href="{{ routes.root_url }}pages/contact">Contáctame</a>
+      <a href="{{ routes.root_url }}">{{ 'header.home' | t }}</a>
+      <a href="{{ routes.all_products_collection_url }}">{{ 'header.products' | t }}</a>
+      <a href="{{ pages.contact.url }}">{{ 'header.contact' | t }}</a>
     {%- endif -%}
   </nav>
 
   <div class="header-actions">
+    {% render 'lang-switch' %}
     <a href="{{ routes.cart_url }}" class="cart-btn" data-cart-open aria-label="{{ 'general.cart' | t }}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
       <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" id="cartCount">{{ cart.item_count }}</span>
@@ -32,9 +33,9 @@
   {%- if menu.links.size > 0 -%}
     {%- for link in menu.links -%}<a href="{{ link.url }}">{% render 'menu-title', title: link.title %}</a>{%- endfor -%}
   {%- else -%}
-    <a href="{{ routes.root_url }}">Inicio</a>
-    <a href="{{ routes.all_products_collection_url }}">Productos</a>
-    <a href="{{ routes.root_url }}pages/contact">Contáctame</a>
+    <a href="{{ routes.root_url }}">{{ 'header.home' | t }}</a>
+    <a href="{{ routes.all_products_collection_url }}">{{ 'header.products' | t }}</a>
+    <a href="{{ pages.contact.url }}">{{ 'header.contact' | t }}</a>
   {%- endif -%}
 </div>
 

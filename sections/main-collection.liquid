@@ -7,7 +7,7 @@
       </div>
       {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
     {%- else -%}
-      <p class="empty-note">Todavía no hay piezas aquí. Vuelve pronto, rata.</p>
+      <p class="empty-note">{{ 'pages.no_pieces' | t }}</p>
     {%- endif -%}
   {%- endpaginate -%}
 </section>

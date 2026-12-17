@@ -1,0 +1,22 @@
+{%- comment -%} Selector ES / EN. Solo aparece si la tienda tiene más de un idioma publicado. {%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+  {%- liquid
+    assign path = request.path
+    assign cur_root = localization.language.root_url
+    if cur_root != '/'
+      assign path = path | remove_first: cur_root
+    endif
+    if path == '/'
+      assign path = ''
+    endif
+  -%}
+  <div class="lang" role="group" aria-label="{{ 'header.language' | t }}">
+    {%- for l in localization.available_languages -%}
+      {%- assign root = l.root_url -%}
+      {%- if root == '/' -%}{%- assign root = '' -%}{%- endif -%}
+      {%- assign href = root | append: path -%}
+      {%- unless forloop.first -%}<span aria-hidden="true">/</span>{%- endunless -%}
+      <a href="{{ href | default: '/' }}" lang="{{ l.iso_code }}" hreflang="{{ l.iso_code }}" data-lang="{{ l.iso_code }}" aria-label="{{ l.endonym_name | capitalize }}"{% if l.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ l.iso_code | upcase }}</a>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
