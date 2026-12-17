@@ -89,9 +89,7 @@
         if (off && cur === 0) { if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } schedule(v ? 15000 : every); }
         else schedule(every);
       }
-      function schedule(ms) { if (still || paused || document.hidden) return; timer = setTimeout(function () { go(cur + 1); }, ms); }
-      box.parentElement.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
-      box.parentElement.addEventListener("mouseleave", function () { paused = false; if (cur >= off) schedule(every); else { var v = vid(); if (v && v.ended) go(1); else schedule(15000); } });
+      function schedule(ms) { clearTimeout(timer); if (still || paused || document.hidden) return; timer = setTimeout(function () { go(cur + 1); }, ms); }
       document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else if (!paused) schedule(every); });
       var x0 = null; root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
       root.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
