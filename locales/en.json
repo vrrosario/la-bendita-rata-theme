@@ -27,7 +27,8 @@
     "home": "Home",
     "products": "Products",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "about": "About"
   },
   "cart": {
     "title": "Your Cart",

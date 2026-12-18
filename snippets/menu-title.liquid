@@ -3,6 +3,7 @@
 {%- case k -%}
   {%- when 'home', 'inicio' -%}{{ 'header.home' | t }}
   {%- when 'catalog', 'catálogo', 'catalogo', 'productos' -%}{{ 'header.products' | t }}
+  {%- when 'about', 'sobre nosotros', 'nosotros' -%}{{ 'header.about' | t }}
   {%- when 'contact', 'contacto', 'contáctame', 'contactame' -%}{{ 'header.contact' | t }}
   {%- else -%}{{ title }}
 {%- endcase -%}
