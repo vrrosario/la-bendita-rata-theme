@@ -11,12 +11,11 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {
-        "story_title": "La historia",
-        "guide_title": "Guía de tallas (pulgadas)",
-        "best_title": "Los más vendidos"
-      },
       "blocks": {
+        "jm_badge": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "s1": {
           "type": "size",
           "settings": {
@@ -96,10 +95,6 @@
             "width": "",
             "length": ""
           }
-        },
-        "jm_badge": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         }
       },
       "block_order": [
@@ -114,14 +109,26 @@
         "s8",
         "s9",
         "s10"
-      ]
+      ],
+      "settings": {
+        "story_title": "La historia",
+        "guide_title": "Guía de tallas (pulgadas)",
+        "show_best": true,
+        "best_title": "Los más vendidos",
+        "best_collection": ""
+      }
     },
     "reviews": {
       "type": "product-reviews",
       "blocks": {
         "jm_widget": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "hide_widget"
+          }
         }
       },
       "block_order": [
