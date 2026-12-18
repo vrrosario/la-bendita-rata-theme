@@ -418,3 +418,21 @@ body.is-locked { overflow: hidden; }
 .hero-slide img, .gallery-main img, .card-media img { transition: opacity .35s ease; }
 .is-loading-img { opacity: 0; }
 .card-swaps { display: none !important; }
+/* ---------- barra de compra fija: móvil siempre, escritorio al pasar el botón ---------- */
+.guide-rte { margin-top: 12px; font-size: 14px; }
+.buy-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: var(--c-mint); border-top: 3px solid #000; transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+.buy-bar.is-on { transform: none; visibility: visible; transition: transform .3s; }
+.buy-bar-in { max-width: 1284px; margin: 0 auto; padding: 14px 40px; display: flex; align-items: center; gap: 24px; }
+.buy-bar-txt { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 18px; font-family: 'Lilita One', sans-serif; font-size: 24px; line-height: 1.1; }
+.buy-bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buy-bar-btn { padding: 14px 40px; white-space: nowrap; }
+@media (max-width: 768px) {
+  .buy-bar { display: none; }
+  .pp .buy-row { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; margin: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--c-mint); border-top: 3px solid #000; }
+  body.t-product { padding-bottom: 84px; }
+  body.t-product .toast { bottom: 100px; }
+  .qv-info [data-buy-btn] { position: sticky; bottom: 12px; z-index: 2; box-shadow: 0 0 0 12px var(--c-mint); }
+}
+/* ---------- tarjetas: botón siempre a la misma altura ---------- */
+.card-info { align-items: flex-start; min-height: calc(18px * 1.15 * 2 + 34px); }
+.card > .cta-secondary { margin-top: auto; }

@@ -64,6 +64,7 @@
     "send": "SEND"
   },
   "product": {
+    "details_title": "Shirt details",
     "take_it": "I’LL TAKE IT",
     "quick_view": "Quick buy",
     "details": "See all the details",

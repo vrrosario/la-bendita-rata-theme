@@ -74,11 +74,18 @@
         <p class="form-msg" data-form-msg role="alert"></p>
       {%- endform -%}
 
-      {%- if clean_desc != blank -%}
+      {%- assign historia = product.metafields.custom.historia.value -%}
+      {%- if historia != blank -%}
         <div class="pp-block">
           <h2 class="pp-h2">{{ section.settings.story_title }}</h2>
-          <div class="rte">{{ clean_desc }}</div>
+          <div class="rte"><p>{{ historia | escape | newline_to_br }}</p></div>
         </div>
+      {%- endif -%}
+      {%- if clean_desc != blank -%}
+        <details class="guide">
+          <summary>{{ 'product.details_title' | t }}</summary>
+          <div class="rte guide-rte">{{ clean_desc }}</div>
+        </details>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
@@ -97,6 +104,12 @@
           </table>
         </details>
       {%- endif -%}
+    </div>
+  </div>
+  <div class="buy-bar" data-buy-bar>
+    <div class="buy-bar-in">
+      <div class="buy-bar-txt"><span class="buy-bar-title">{{ product.title }}</span><span class="buy-bar-price" data-bar-price>{{ current_variant.price | money }}</span></div>
+      <button type="button" class="cta buy-bar-btn" data-bar-btn tabindex="-1">{{ 'general.add_to_cart' | t }}</button>
     </div>
   </div>
   <script type="application/json" data-variants>{{ product.variants | json }}</script>

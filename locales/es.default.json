@@ -64,6 +64,7 @@
     "send": "ENVIAR"
   },
   "product": {
+    "details_title": "Detalles de la camiseta",
     "take_it": "ME LO LLEVO",
     "quick_view": "Compra rápida",
     "details": "Ver todos los detalles",
