@@ -32,6 +32,20 @@
       {%- else -%}
         <span class="card-ph" aria-hidden="true"></span>
       {%- endif -%}
+      {%- if colors.size > 1 -%}
+        <span class="card-swaps" hidden aria-hidden="true">
+          {%- for entry in colors -%}
+            {%- assign value = entry | split: '~' | last -%}
+            {%- for v in product.variants -%}
+              {%- if v.options[ci] == value and v.featured_media -%}
+                {%- assign m = v.featured_media -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <i class="card-dot" data-srcset="{{ m | image_url: width: 300 }} 300w, {{ m | image_url: width: 500 }} 500w, {{ m | image_url: width: 800 }} 800w"></i>
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
       {%- unless product.available -%}<span class="badge">{{ 'general.sold_out' | t }}</span>{%- endunless -%}
     </div>
     <div class="card-info">
@@ -39,21 +53,6 @@
       <span class="card-price">{{ product.price | money }}</span>
     </div>
   </a>
-  {%- if colors.size > 1 -%}
-    <div class="card-colors" data-card-colors>
-      {%- for entry in colors -%}
-        {%- assign value = entry | split: '~' | last -%}
-        {%- for v in product.variants -%}
-          {%- if v.options[ci] == value and v.featured_media -%}
-            {%- assign m = v.featured_media -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- capture hex -%}{% render 'swatch-color', name: value %}{%- endcapture -%}
-        <button type="button" class="card-dot" style="--dot:{{ hex | strip | default: '#e6e6e6' }}" aria-label="{{ 'product.view_in' | t }} {{ value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-srcset="{{ m | image_url: width: 300 }} 300w, {{ m | image_url: width: 500 }} 500w, {{ m | image_url: width: 800 }} 800w"></button>
-      {%- endfor -%}
-    </div>
-  {%- endif -%}
   {%- if product.available -%}
     <button type="button" class="cta-secondary" data-quick-view="{{ product.handle }}">{{ 'product.take_it' | t }}</button>
   {%- endif -%}

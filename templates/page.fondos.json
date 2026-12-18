@@ -13,8 +13,93 @@
       "type": "freebies",
       "settings": {
         "heading": "Fondos de pantalla",
-        "button_label": "DESCARGAR"
-      }
+        "button_label": "DESCARGAR",
+        "limit": 0
+      },
+      "blocks": {
+        "w1": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-4-las-antorchas.jpg",
+            "title": "las-antorchas"
+          }
+        },
+        "w2": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-2-el-callejon.jpg",
+            "title": "el-callejon"
+          }
+        },
+        "w3": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-3-la-mosca.jpg",
+            "title": "la-mosca"
+          }
+        },
+        "w4": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-1-el-sofa.jpg",
+            "title": "el-sofa"
+          }
+        },
+        "w5": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-5-moco-toxico.jpg",
+            "title": "moco-toxico"
+          }
+        },
+        "w6": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-6-riete-estupido.jpg",
+            "title": "riete-estupidazo"
+          }
+        },
+        "w7": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-7-hoy-no-quiero-trabajar.jpg",
+            "title": "hoy-no-quiero-trabajar"
+          }
+        },
+        "w8": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-8-no-mas-yerba.jpg",
+            "title": "no-mas-yerba"
+          }
+        },
+        "w9": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-9-brechero.jpg",
+            "title": "brechero"
+          }
+        },
+        "w10": {
+          "type": "wallpaper",
+          "settings": {
+            "image": "shopify://shop_images/fondo-10-me-inco-ante-ti.jpg",
+            "title": "me-inco-ante-ti"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10"
+      ]
     }
   },
   "order": [

@@ -160,6 +160,7 @@ input, textarea, select { font: inherit; }
 .freebie-dl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .freebie-dl:hover { background: var(--c-red); border-color: var(--c-red); } }
 .freebie-dl.is-off { opacity: .45; }
+.freebies-more { display: flex; justify-content: center; margin-top: 48px; }
 .t-page .freebies { padding-top: 150px; }
 @media (max-width: 1150px) { .freebies-grid { grid-template-columns: repeat(2, minmax(0, 252px)); } }
 @media (max-width: 768px) { .freebies { padding: 56px 18px 64px; } .t-page .freebies { padding-top: 110px; } .freebies-grid { gap: 18px; } }
@@ -416,10 +417,4 @@ body.is-locked { overflow: hidden; }
 .gallery-main { background-color: #e8e9ec; background-position: center; }
 .hero-slide img, .gallery-main img, .card-media img { transition: opacity .35s ease; }
 .is-loading-img { opacity: 0; }
-.card-colors { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
-.card-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.card-dot::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); border: 2px solid #000; box-sizing: border-box; transition: transform .15s; }
-.card-dot[aria-pressed="true"]::before { transform: scale(1.3); box-shadow: 0 0 0 2px var(--c-cream, #f4ecd6), 0 0 0 4px var(--c-red); }
-.card-dot:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
-.best .card-dot::before { border-color: #fff; }
-@media (max-width: 768px) { .card-colors { gap: 2px; margin-top: -2px; } }
+.card-swaps { display: none !important; }

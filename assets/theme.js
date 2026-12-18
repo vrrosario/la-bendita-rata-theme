@@ -175,7 +175,7 @@
     thumb.setAttribute('aria-current', 'true');
   }
 
-  /* ---------- tarjetas: el color cambia con el puntero o tocando los puntos ---------- */
+  /* ---------- tarjetas: el color cambia con el puntero ---------- */
   function cardDots(card) { return $$('.card-dot', card); }
   function cardShow(card, i) {
     var dots = cardDots(card), img = $('[data-card-img]', card); if (!img || !dots[i]) return;
@@ -203,14 +203,6 @@
       cardShow(m.closest('.card'), 0);
     });
   }
-  document.addEventListener('click', function (e) {
-    var d = e.target.closest('.card-dot'); if (!d) return;
-    var card = d.closest('.card'); cardShow(card, cardDots(card).indexOf(d));
-  });
-  document.addEventListener('pointerover', function (e) {
-    var d = e.target.closest && e.target.closest('.card-dot'); if (!d) return;
-    var card = d.closest('.card'); cardPreload(card); cardShow(card, cardDots(card).indexOf(d));
-  });
 
   // Solo fotos del color elegido: por nombre de archivo o texto alternativo.
   function filterGallery(root) {
