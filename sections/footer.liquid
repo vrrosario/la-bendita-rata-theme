@@ -27,6 +27,14 @@
       <img src="{{ 'logo-footer.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="200" height="77" loading="lazy">
     {%- endif -%}
   </div>
+  {%- assign legal_menu = linklists[section.settings.legal_menu] -%}
+  {%- if legal_menu.links.size > 0 -%}
+    <nav class="footer-legal" aria-label="{{ legal_menu.title | escape }}">
+      {%- for link in legal_menu.links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
   <p class="copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | upcase }}</p>
 </footer>
 
@@ -34,7 +42,8 @@
 {
   "name": "Footer",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Título", "default": "Suscríbase mi pana" }
+    { "type": "text", "id": "heading", "label": "Título", "default": "Suscríbase mi pana" },
+    { "type": "link_list", "id": "legal_menu", "label": "Menú de enlaces legales", "default": "footer" }
   ]
 }
 {% endschema %}

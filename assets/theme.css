@@ -418,7 +418,8 @@ body.is-locked { overflow: hidden; }
 .hero-slide img, .gallery-main img, .card-media img { transition: opacity .35s ease; }
 .is-loading-img { opacity: 0; }
 .card-swaps { display: none !important; }
-/* ---------- barra de compra fija: móvil siempre, escritorio al pasar el botón ---------- */
+/* ---------- barra de compra fija: móvil siempre, escritorio en cuanto se hace scroll ---------- */
+@media (min-width: 769px) { body.t-product { padding-bottom: 86px; } }
 .guide-rte { margin-top: 12px; font-size: 14px; }
 .buy-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: var(--c-mint); border-top: 3px solid #000; transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
 .buy-bar.is-on { transform: none; visibility: visible; transition: transform .3s; }
@@ -438,3 +439,8 @@ body.is-locked { overflow: hidden; }
 /* ---------- tarjetas: botón siempre a la misma altura ---------- */
 .card-info { align-items: flex-start; min-height: calc(18px * 1.15 * 2 + 34px); }
 .card > .cta-secondary { margin-top: auto; }
+/* ---------- footer: enlaces legales (menú del footer) ---------- */
+.footer-legal { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; max-width: 760px; }
+.footer-legal a { color: #fff; font-size: 13px; letter-spacing: .3px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 1px; }
+@media (hover: hover) { .footer-legal a:hover { border-bottom-color: #fff; } }
+.footer-legal + .copyright { margin-top: 20px; }

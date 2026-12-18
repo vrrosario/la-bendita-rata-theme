@@ -44,9 +44,8 @@
 
   {%- unless cart.empty -%}
     <div class="cart-footer">
-      <div class="cart-line"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
       <div class="cart-line"><span>{{ 'cart.shipping' | t }}</span><span>{{ 'cart.at_checkout' | t }}</span></div>
-      <div class="cart-total"><span>{{ 'cart.total' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
+      <div class="cart-total"><span>{{ 'cart.subtotal' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
       <form action="{{ routes.cart_url }}" method="post">
         <button type="submit" name="checkout" class="cart-checkout-btn">{{ 'cart.pay_now' | t | upcase }}</button>
       </form>

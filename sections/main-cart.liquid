@@ -42,7 +42,7 @@
 
       <div class="cart-page-foot">
         <div class="cart-page-totals">
-          <div class="cart-total"><span>{{ 'cart.total' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
+          <div class="cart-total"><span>{{ 'cart.subtotal' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
           <div class="cart-line" style="margin-top:10px">{{ 'cart.taxes_note' | t }}</div>
           <div class="cart-page-actions">
             <button type="submit" name="update">{{ 'cart.update' | t }}</button>

@@ -204,7 +204,7 @@
     });
   }
 
-  /* ---------- barra de compra en escritorio: aparece al pasar el botón ---------- */
+  /* ---------- barra de compra en escritorio: aparece en cuanto se hace scroll ---------- */
   (function () {
     var pp = $('.pp[data-product]'), bar = $('[data-buy-bar]');
     if (!pp || !bar) return;
@@ -219,7 +219,7 @@
     var ticking = false;
     function check() {
       ticking = false;
-      var on = wide.matches && btn.getBoundingClientRect().bottom < 0;
+      var on = wide.matches && (window.scrollY || document.documentElement.scrollTop) > 10;
       if (on !== bar.classList.contains('is-on')) { bar.classList.toggle('is-on', on); bb.tabIndex = on ? 0 : -1; }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
