@@ -170,7 +170,7 @@
         "heading": "Fondos de pantalla",
         "button_label": "DESCARGAR",
         "limit": 4,
-        "more_label": "VER MÁS FONDOS",
+        "more_label": "",
         "more_link": "shopify://pages/fondos"
       }
     }
