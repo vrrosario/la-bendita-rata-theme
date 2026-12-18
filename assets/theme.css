@@ -428,7 +428,9 @@ body.is-locked { overflow: hidden; }
 .buy-bar-btn { padding: 14px 40px; white-space: nowrap; }
 @media (max-width: 768px) {
   .buy-bar { display: none; }
-  .pp .buy-row { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; margin: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--c-mint); border-top: 3px solid #000; }
+  .pp .buy-row { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; margin: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--c-mint); border-top: 3px solid #000; flex-direction: row; gap: 10px; }
+  .pp .buy-row .qty { width: 118px; height: 54px; padding: 0 10px; flex: none; }
+  .pp .buy-row .buy-btn { padding-top: 0; padding-bottom: 0; min-height: 54px; font-size: 18px; }
   body.t-product { padding-bottom: 84px; }
   body.t-product .toast { bottom: 100px; }
   .qv-info [data-buy-btn] { position: sticky; bottom: 12px; z-index: 2; box-shadow: 0 0 0 12px var(--c-mint); }
