@@ -72,7 +72,8 @@
     "width": "Width",
     "length": "Length",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "view_in": "View in"
   },
   "pages": {
     "not_found": "This page doesn’t exist, rat",

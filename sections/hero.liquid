@@ -51,7 +51,7 @@
     <div class="hero-slider" data-hero-slider data-interval="{{ section.settings.slider_seconds | default: 5 | times: 1000 }}" role="group" aria-roledescription="carousel" aria-label="{{ section.settings.image_alt | escape }}">
       {%- for block in section.blocks -%}
         {%- if block.settings.image != blank -%}
-          <div class="hero-slide" data-hero-slide {{ block.shopify_attributes }}>
+          <div class="hero-slide" data-hero-slide style="background-image:url({{ block.settings.image | image_url: width: 48 }})" {{ block.shopify_attributes }}>
             <img src="{{ block.settings.image | image_url: width: 1400 }}" srcset="{{ block.settings.image | image_url: width: 700 }} 700w, {{ block.settings.image | image_url: width: 1400 }} 1400w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2800 }} 2800w, {{ block.settings.image | image_url: width: 3840 }} 3840w, {{ block.settings.image | image_url: width: 5120 }} 5120w" sizes="100vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           </div>
         {%- endif -%}

@@ -158,12 +158,59 @@
   function colorValue(root) { var f = $('.opt--color', root); var c = f && picked(f); return c ? c.getAttribute('data-value') : ''; }
   function pick(btn) { $$('[role="radio"]', btn.closest('.opt')).forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); }); }
 
+  // Muestra al instante la miniatura (ya cargada) y cambia a la grande cuando llega.
   function setMain(gallery, thumb) {
     var main = $('[data-gallery-main]', gallery);
-    if (main) { main.src = thumb.getAttribute('data-large'); }
+    if (main) {
+      var small = $('img', thumb), large = thumb.getAttribute('data-large'), set = thumb.getAttribute('data-srcset') || '';
+      var token = String(Date.now() + Math.random()); main.setAttribute('data-token', token);
+      if (small && small.complete && small.currentSrc) { main.removeAttribute('srcset'); main.src = small.currentSrc; }
+      var pre = new Image();
+      if (set) { pre.sizes = main.sizes || '(min-width: 769px) 50vw, 100vw'; pre.srcset = set; }
+      pre.src = large;
+      var swap = function () { if (main.getAttribute('data-token') !== token) return; if (set) main.srcset = set; else main.removeAttribute('srcset'); main.src = large; };
+      if (pre.complete) swap(); else { pre.onload = swap; pre.onerror = swap; }
+    }
     $$('.thumb', gallery).forEach(function (t) { t.removeAttribute('aria-current'); });
     thumb.setAttribute('aria-current', 'true');
   }
+
+  /* ---------- tarjetas: el color cambia con el puntero o tocando los puntos ---------- */
+  function cardDots(card) { return $$('.card-dot', card); }
+  function cardShow(card, i) {
+    var dots = cardDots(card), img = $('[data-card-img]', card); if (!img || !dots[i]) return;
+    if (dots[i].getAttribute('aria-pressed') === 'true') return;
+    dots.forEach(function (d, j) { d.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    img.removeAttribute('loading');
+    img.srcset = dots[i].getAttribute('data-srcset');
+  }
+  function cardPreload(card) {
+    if (card._pre) return; card._pre = 1;
+    var img = $('[data-card-img]', card);
+    cardDots(card).forEach(function (d) { var p = new Image(); p.sizes = img ? img.sizes : '25vw'; p.srcset = d.getAttribute('data-srcset'); });
+  }
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointerover', function (e) {
+      var m = e.target.closest && e.target.closest('[data-card-swap]'); if (m) cardPreload(m.closest('.card'));
+    });
+    document.addEventListener('pointermove', function (e) {
+      var m = e.target.closest && e.target.closest('[data-card-swap]'); if (!m) return;
+      var card = m.closest('.card'), n = cardDots(card).length, r = m.getBoundingClientRect();
+      cardShow(card, Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
+    });
+    document.addEventListener('pointerout', function (e) {
+      var m = e.target.closest && e.target.closest('[data-card-swap]'); if (!m || m.contains(e.relatedTarget)) return;
+      cardShow(m.closest('.card'), 0);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('.card-dot'); if (!d) return;
+    var card = d.closest('.card'); cardShow(card, cardDots(card).indexOf(d));
+  });
+  document.addEventListener('pointerover', function (e) {
+    var d = e.target.closest && e.target.closest('.card-dot'); if (!d) return;
+    var card = d.closest('.card'); cardPreload(card); cardShow(card, cardDots(card).indexOf(d));
+  });
 
   // Solo fotos del color elegido: por nombre de archivo o texto alternativo.
   function filterGallery(root) {

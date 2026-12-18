@@ -18,9 +18,9 @@
 <div class="pp" data-product data-handle="{{ product.handle }}">
   <div class="pp-grid">
     <div class="gallery" data-gallery>
-      <div class="gallery-main">
+      <div class="gallery-main"{% if product.featured_image %} style="background-image:url({{ product.featured_image | image_url: width: 40 }})"{% endif %}>
         {%- if product.featured_image -%}
-          <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="608" height="608" fetchpriority="high">
+          <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" srcset="{{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w, {{ product.featured_image | image_url: width: 1200 }} 1200w, {{ product.featured_image | image_url: width: 1800 }} 1800w" sizes="(min-width: 769px) 50vw, 100vw" alt="{{ product.title | escape }}" width="608" height="608" fetchpriority="high">
         {%- else -%}
           <span class="card-ph"></span>
         {%- endif -%}
@@ -28,7 +28,7 @@
       <div class="gallery-thumbs" data-gallery-thumbs>
         {%- for image in product.images -%}
           {%- assign key = image.src | split: '?' | first | split: '/' | last | downcase -%}
-          <button type="button" class="thumb" data-key="{{ key }}" data-alt="{{ image.alt | downcase | escape }}" data-large="{{ image | image_url: width: 1200 }}" aria-label="{{ 'product.photo' | t }} {{ forloop.index }}">
+          <button type="button" class="thumb" data-key="{{ key }}" data-alt="{{ image.alt | downcase | escape }}" data-large="{{ image | image_url: width: 1200 }}" data-srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 900 }} 900w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w" aria-label="{{ 'product.photo' | t }} {{ forloop.index }}">
             <img src="{{ image | image_url: width: 300, height: 300, crop: 'center' }}" alt="" width="144" height="144" loading="lazy">
           </button>
         {%- endfor -%}
