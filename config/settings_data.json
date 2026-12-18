@@ -28,7 +28,8 @@
       "footer": {
         "type": "footer",
         "settings": {
-          "heading": "Suscríbase mi pana"
+          "heading": "Suscríbase mi pana",
+          "legal_menu": "footer"
         }
       }
     }

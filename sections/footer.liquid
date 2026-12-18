@@ -27,7 +27,8 @@
       <img src="{{ 'logo-footer.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="200" height="77" loading="lazy">
     {%- endif -%}
   </div>
-  {%- assign legal_menu = linklists[section.settings.legal_menu] -%}
+  {%- assign legal_handle = section.settings.legal_menu | default: 'footer' -%}
+  {%- assign legal_menu = linklists[legal_handle] -%}
   {%- if legal_menu.links.size > 0 -%}
     <nav class="footer-legal" aria-label="{{ legal_menu.title | escape }}">
       {%- for link in legal_menu.links -%}
