@@ -207,7 +207,7 @@
   /* ---------- barra de compra en escritorio: aparece al pasar el botón ---------- */
   (function () {
     var pp = $('.pp[data-product]'), bar = $('[data-buy-bar]');
-    if (!pp || !bar || !window.IntersectionObserver) return;
+    if (!pp || !bar) return;
     var btn = $('[data-buy-btn]', pp), price = $('[data-price]', pp), bb = $('[data-bar-btn]', bar), bp = $('[data-bar-price]', bar);
     if (!btn || !bb) return;
     function sync() { bb.textContent = btn.textContent; bb.disabled = btn.disabled; if (price && bp) bp.textContent = price.textContent; }
@@ -216,10 +216,16 @@
     if (price) mo.observe(price, { childList: true, characterData: true, subtree: true });
     sync();
     var wide = window.matchMedia('(min-width: 769px)');
-    new IntersectionObserver(function (es) {
-      var e = es[0], on = wide.matches && !e.isIntersecting && e.boundingClientRect.top < 0;
-      bar.classList.toggle('is-on', on); bb.tabIndex = on ? 0 : -1;
-    }).observe(btn);
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var on = wide.matches && btn.getBoundingClientRect().bottom < 0;
+      if (on !== bar.classList.contains('is-on')) { bar.classList.toggle('is-on', on); bb.tabIndex = on ? 0 : -1; }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
     bb.addEventListener('click', function () {
       btn.click();
       setTimeout(function () { var m = $('[data-form-msg]', pp); if (m && m.textContent.trim()) m.closest('form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
