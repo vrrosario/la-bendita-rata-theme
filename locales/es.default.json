@@ -90,5 +90,11 @@
     "coming_soon": "Tienda en construcción",
     "password": "Contraseña",
     "enter": "Entrar"
+  },
+  "about": {
+    "cta": "VER LAS CAMISETAS"
+  },
+  "reviews": {
+    "title": "Lo que dice la gente"
   }
 }

@@ -96,9 +96,14 @@
             "width": "",
             "length": ""
           }
+        },
+        "jm_badge": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
         }
       },
       "block_order": [
+        "jm_badge",
         "s1",
         "s2",
         "s3",
@@ -110,9 +115,25 @@
         "s9",
         "s10"
       ]
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "jm_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "jm_widget"
+      ],
+      "settings": {
+        "title": ""
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "reviews"
   ]
 }

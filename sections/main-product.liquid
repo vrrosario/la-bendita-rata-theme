@@ -37,6 +37,7 @@
 
     <div class="pp-info">
       <h1 class="pp-title">{{ product.title }}</h1>
+      <div class="pp-rating">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
       <p class="pp-price" data-price>{{ current_variant.price | money }}</p>
 
       {%- form 'product', product, class: 'buy-form', data-buy-form: '' -%}
@@ -95,6 +96,7 @@
             <thead><tr><th>{{ 'product.size' | t }}</th><th>{{ 'product.width' | t }}</th><th>{{ 'product.length' | t }}</th></tr></thead>
             <tbody>
               {%- for block in section.blocks -%}
+                {%- if block.type != 'size' -%}{%- continue -%}{%- endif -%}
                 {%- assign row = block.settings.size | downcase | prepend: '|' | append: '|' -%}
                 {%- if size_list == '' or size_list contains row -%}
                   <tr {{ block.shopify_attributes }}><td>{{ block.settings.size }}</td><td>{{ block.settings.width }}</td><td>{{ block.settings.length }}</td></tr>
@@ -146,6 +148,7 @@
     { "type": "collection", "id": "best_collection", "label": "Colección más vendidos" }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "size",
       "name": "Talla",

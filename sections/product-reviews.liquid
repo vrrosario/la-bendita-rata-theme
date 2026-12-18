@@ -1,0 +1,26 @@
+{%- assign reviews_title = section.settings.title -%}
+{%- if reviews_title == blank -%}{%- assign reviews_title = 'reviews.title' | t -%}{%- endif -%}
+<section class="pp-reviews" id="reviews">
+  <div class="pp-reviews-in">
+    <h2 class="section-title">{{ reviews_title }}</h2>
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reseñas",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título (vacío = texto por idioma)" }
+  ],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "Reseñas" }
+  ],
+  "enabled_on": { "templates": ["product", "index"] }
+}
+{% endschema %}

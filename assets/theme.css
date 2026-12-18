@@ -444,3 +444,22 @@ body.is-locked { overflow: hidden; }
 .footer-legal a { color: #fff; font-size: 13px; letter-spacing: .3px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 1px; }
 @media (hover: hover) { .footer-legal a:hover { border-bottom-color: #fff; } }
 .footer-legal + .copyright { margin-top: 20px; }
+/* ---------- página Sobre La Bendita Rata ---------- */
+.about { padding: 140px 40px 96px; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.about-art { width: 100%; border: 3px solid #000; margin-bottom: 48px; }
+.about-art img { display: block; width: 100%; height: auto; }
+.about-title { margin-bottom: 28px; }
+.about-text { max-width: 640px; }
+.about-text p:last-child strong { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 1.4em; }
+.about-cta { margin-top: 40px; }
+@media (max-width: 768px) { .about { padding: 104px 18px 64px; } .about-art { margin-bottom: 32px; } }
+
+/* Reseñas (Judge.me) */
+.pp-rating { margin-top: 12px; min-height: 0; }
+.pp-rating:empty { display: none; }
+.pp-rating .jdgm-prev-badge[data-number-of-reviews="0"] { display: none !important; }
+.pp-reviews { background: var(--c-cream); padding: 80px 40px 96px; border-top: 3px solid #000; }
+.pp-reviews-in { max-width: 1100px; margin: 0 auto; }
+.pp-reviews .section-title { margin-bottom: 36px; }
+.pp-reviews:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
+@media (max-width: 768px) { .pp-reviews { padding: 56px 18px 64px; } }

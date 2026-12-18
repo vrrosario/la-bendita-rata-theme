@@ -90,5 +90,11 @@
     "coming_soon": "Store under construction",
     "password": "Password",
     "enter": "Enter"
+  },
+  "about": {
+    "cta": "SEE THE TEES"
+  },
+  "reviews": {
+    "title": "What people are saying"
   }
 }
