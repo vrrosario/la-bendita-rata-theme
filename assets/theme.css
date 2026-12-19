@@ -503,9 +503,10 @@ body.is-locked { overflow: hidden; }
 
 /* Móvil: miniaturas encima de la foto grande, para que se vea que hay más */
 @media (max-width: 768px) {
-  .pp .gallery { position: relative; }
+  .pp .gallery { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pp .gallery > .gallery-main, .pp .gallery > .gallery-thumbs { grid-area: 1 / 1; }
   .pp .gallery-count:not([hidden]) { display: none; }
-  .pp .gallery-thumbs:not([hidden]) { display: flex; position: absolute; left: 12px; bottom: 12px; z-index: 3; gap: 6px; overflow: visible; }
-  .pp .gallery-thumbs .thumb { flex: 0 0 40px; width: 40px; height: 40px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
+  .pp .gallery-thumbs:not([hidden]) { display: flex; align-self: end; justify-self: start; margin: 0 0 12px 12px; position: relative; z-index: 3; gap: 6px; overflow: visible; }
+  .pp .gallery-thumbs .thumb { position: relative; overflow: hidden; padding: 0; flex: 0 0 40px; width: 40px; height: 40px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
   .pp .gallery-thumbs .thumb[aria-current="true"] { border-color: var(--c-red); }
 }
