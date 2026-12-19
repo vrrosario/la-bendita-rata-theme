@@ -279,7 +279,10 @@
     var show = [];
     if (color) {
       var h = handleize(color), low = color.toLowerCase();
-      show = thumbs.filter(function (t) {
+      // Coincidencia exacta 'color <nombre> -' en el alt, para que Black no traiga Graphite Black.
+      var exact = 'color ' + low + ' -';
+      show = thumbs.filter(function (t) { return (t.getAttribute('data-alt') || '').indexOf(exact) > -1; });
+      if (!show.length) show = thumbs.filter(function (t) {
         return (t.getAttribute('data-key') || '').indexOf(h) > -1 || (t.getAttribute('data-alt') || '').indexOf(low) > -1;
       });
       if (!show.length) {
