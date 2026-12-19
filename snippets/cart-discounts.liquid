@@ -1,0 +1,21 @@
+{%- comment -%}
+  Muestra en el carrito los descuentos aplicados (códigos de los correos, enlaces /discount/..., automáticos).
+  Se usa en el carrito lateral y en la página de carrito.
+{%- endcomment -%}
+{%- if cart.total_discount > 0 -%}
+  {%- assign cl_total = 0 -%}
+  {%- for d in cart.cart_level_discount_applications -%}{%- assign cl_total = cl_total | plus: d.total_allocated_amount -%}{%- endfor -%}
+  {%- assign line_total = cart.total_discount | minus: cl_total -%}
+  {%- assign line_titles = '' -%}
+  {%- for item in cart.items -%}{%- for a in item.line_level_discount_allocations -%}{%- assign line_titles = line_titles | append: a.discount_application.title | append: '|' -%}{%- endfor -%}{%- endfor -%}
+  {%- assign line_titles = line_titles | split: '|' | uniq | join: ', ' -%}
+  <div class="cart-discounts">
+    <div class="cart-line"><span>{{ 'cart.before_discount' | t }}</span><s>{{ cart.original_total_price | money }}</s></div>
+    {%- if line_total > 0 -%}
+      <div class="cart-line cart-line--discount"><span>{{ 'cart.discount' | t }}{% if line_titles != blank %} · {{ line_titles }}{% endif %}</span><span>−{{ line_total | money }}</span></div>
+    {%- endif -%}
+    {%- for d in cart.cart_level_discount_applications -%}
+      <div class="cart-line cart-line--discount"><span>{{ 'cart.discount' | t }} · {{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

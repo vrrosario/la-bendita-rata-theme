@@ -34,7 +34,7 @@
             </div>
           </div>
           <div class="cart-item-right">
-            <div class="cart-item-price">{{ item.final_line_price | money }}</div>
+            <div class="cart-item-price">{%- if item.original_line_price > item.final_line_price -%}<s class="cart-item-was">{{ item.original_line_price | money }}</s> {% endif -%}{{ item.final_line_price | money }}</div>
             <button type="button" class="cart-item-remove" data-cart-qty="{{ item.key }}" data-qty="0">{{ 'cart.remove' | t }}</button>
           </div>
         </div>
@@ -45,6 +45,7 @@
   {%- unless cart.empty -%}
     <div class="cart-footer">
       <div class="cart-line"><span>{{ 'cart.shipping' | t }}</span><span>{{ 'cart.at_checkout' | t }}</span></div>
+      {%- render 'cart-discounts', cart: cart -%}
       <div class="cart-total"><span>{{ 'cart.subtotal' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
       <form action="{{ routes.cart_url }}" method="post">
         <button type="submit" name="checkout" class="cart-checkout-btn">{{ 'cart.pay_now' | t | upcase }}</button>

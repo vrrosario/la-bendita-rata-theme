@@ -510,3 +510,9 @@ body.is-locked { overflow: hidden; }
   .pp .gallery-thumbs .thumb { position: relative; overflow: hidden; padding: 0; flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
   .pp .gallery-thumbs .thumb[aria-current="true"] { border: 2px solid var(--c-red); }
 }
+
+/* Descuentos en el carrito */
+.cart-discounts{margin:0 0 8px}
+.cart-discounts .cart-line{display:flex;justify-content:space-between;gap:12px}
+.cart-discounts s,.cart-item-was{opacity:.55;font-weight:400;margin-right:4px}
+.cart-line--discount{color:#ff3a1f;font-weight:700}

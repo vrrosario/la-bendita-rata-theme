@@ -26,7 +26,7 @@
                     {%- unless item.product.has_only_default_variant -%}
                       <div class="ci-opts">{{ item.variant.title }}</div>
                     {%- endunless -%}
-                    <div>{{ item.final_price | money }}</div>
+                    <div>{%- if item.original_price > item.final_price -%}<s class="cart-item-was">{{ item.original_price | money }}</s> {% endif -%}{{ item.final_price | money }}</div>
                     <a href="{{ item.url_to_remove }}" class="cart-item-remove" style="display:inline-block">{{ 'cart.remove' | t }}</a>
                   </div>
                 </div>
@@ -34,7 +34,7 @@
               <td>
                 <input class="cart-page-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.quantity' | t }}">
               </td>
-              <td style="text-align:right"><span class="cart-item-price">{{ item.final_line_price | money }}</span></td>
+              <td style="text-align:right"><span class="cart-item-price">{%- if item.original_line_price > item.final_line_price -%}<s class="cart-item-was">{{ item.original_line_price | money }}</s> {% endif -%}{{ item.final_line_price | money }}</span></td>
             </tr>
           {%- endfor -%}
         </tbody>
@@ -42,6 +42,7 @@
 
       <div class="cart-page-foot">
         <div class="cart-page-totals">
+          {%- render 'cart-discounts', cart: cart -%}
           <div class="cart-total"><span>{{ 'cart.subtotal' | t | upcase }}</span><b>{{ cart.total_price | money }}</b></div>
           <div class="cart-line" style="margin-top:10px">{{ 'cart.taxes_note' | t }}</div>
           <div class="cart-page-actions">

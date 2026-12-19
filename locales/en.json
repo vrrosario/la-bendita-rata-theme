@@ -41,6 +41,8 @@
     "at_checkout": "Calculated at checkout",
     "total": "Total",
     "pay_now": "Pay now",
+    "discount": "Discount",
+    "before_discount": "Before discount",
     "product": "Product",
     "quantity": "Quantity",
     "taxes_note": "Shipping and taxes are calculated at checkout.",

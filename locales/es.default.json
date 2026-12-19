@@ -41,6 +41,8 @@
     "at_checkout": "Calculado al pagar",
     "total": "Total",
     "pay_now": "Pagar ahora",
+    "discount": "Descuento",
+    "before_discount": "Antes del descuento",
     "product": "Producto",
     "quantity": "Cantidad",
     "taxes_note": "Envío e impuestos se calculan al pagar.",
