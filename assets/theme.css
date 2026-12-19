@@ -420,7 +420,7 @@ body.is-locked { overflow: hidden; }
 .card-swaps { display: none !important; }
 /* ---------- barra de compra fija: móvil siempre, escritorio en cuanto se hace scroll ---------- */
 @media (min-width: 769px) { body.t-product { padding-bottom: 86px; } }
-.guide-rte { margin-top: 12px; font-size: 14px; }
+.guide-rte { margin-top: 12px; font-size: 18px; }
 .buy-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: var(--c-mint); border-top: 3px solid #000; transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
 .buy-bar.is-on { transform: none; visibility: visible; transition: transform .3s; }
 .buy-bar-in { max-width: 1284px; margin: 0 auto; padding: 14px 40px; display: flex; align-items: center; gap: 24px; }
@@ -463,3 +463,25 @@ body.is-locked { overflow: hidden; }
 .pp-reviews .section-title { margin-bottom: 36px; }
 .pp-reviews:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
 @media (max-width: 768px) { .pp-reviews { padding: 56px 18px 64px; } }
+
+/* Producto en móvil: precio y colores antes del scroll */
+@media (max-width: 768px) {
+  .pp { padding-top: 88px; }
+  .pp-grid { gap: 14px; }
+  .gallery { gap: 8px; }
+  .gallery-main { aspect-ratio: 5 / 4; }
+  .gallery-main img { object-fit: contain; }
+  .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .gallery-thumbs::-webkit-scrollbar { display: none; }
+  .gallery-thumbs .thumb { flex: 0 0 52px; width: 52px; height: 52px; }
+  .pp-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: start; }
+  .pp-info > * { grid-column: 1 / -1; }
+  .pp-info > .pp-title { grid-column: 1; grid-row: 1; font-size: 34px; }
+  .pp-info > .pp-price { grid-column: 2; grid-row: 1; font-size: 30px; padding: 2px 0 0; white-space: nowrap; }
+  .pp-info > .pp-rating { grid-row: 2; margin-top: 6px; }
+  .pp-info > .buy-form { margin-top: 14px; }
+  .opt-label { margin-bottom: 8px; }
+  .opt-values:has(.swatch) { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  .opt-values:has(.swatch)::-webkit-scrollbar { display: none; }
+  .opt-values .swatch { flex: 0 0 60px; width: 60px; }
+}
