@@ -483,5 +483,7 @@ body.is-locked { overflow: hidden; }
   .opt-label { margin-bottom: 8px; }
   .opt-values:has(.swatch) { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
   .opt-values:has(.swatch)::-webkit-scrollbar { display: none; }
-  .opt-values .swatch { flex: 0 0 60px; width: 60px; }
+  .opt-values .swatch { flex: 0 0 50px; width: 50px; gap: 5px; }
+  .opt-values .swatch-dot { width: 28px; height: 28px; border-width: 2px; }
+  .opt-values .swatch-name { font-size: 10px; }
 }
