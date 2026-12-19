@@ -19,6 +19,7 @@
   <div class="pp-grid">
     <div class="gallery" data-gallery>
       <div class="gallery-main"{% if product.featured_image %} style="background-image:url({{ product.featured_image | image_url: width: 40 }})"{% endif %}>
+        <span class="gallery-count" data-gallery-count aria-hidden="true" hidden></span>
         {%- if product.featured_image -%}
           <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" srcset="{{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w, {{ product.featured_image | image_url: width: 1200 }} 1200w, {{ product.featured_image | image_url: width: 1800 }} 1800w" sizes="(min-width: 769px) 50vw, 100vw" alt="{{ product.title | escape }}" width="608" height="608" fetchpriority="high">
         {%- else -%}

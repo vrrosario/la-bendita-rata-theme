@@ -173,6 +173,31 @@
     }
     $$('.thumb', gallery).forEach(function (t) { t.removeAttribute('aria-current'); });
     thumb.setAttribute('aria-current', 'true');
+    updateCount(gallery);
+  }
+
+  // Contador 1|N y deslizar entre fotos (movil, sin miniaturas a la vista).
+  function visibleThumbs(gallery) { return $$(".thumb", gallery).filter(function (t) { return !t.hidden; }); }
+  function updateCount(gallery) {
+    var c = $("[data-gallery-count]", gallery); if (!c) return;
+    var vis = visibleThumbs(gallery), cur = vis.filter(function (t) { return t.getAttribute("aria-current") === "true"; })[0];
+    var i = Math.max(0, vis.indexOf(cur));
+    c.textContent = (i + 1) + "|" + vis.length; c.hidden = vis.length < 2;
+  }
+  function initSwipe() {
+    $$("[data-gallery]").forEach(function (g) {
+      var box = $(".gallery-main", g); if (!box) return;
+      var x0 = null, y0 = 0;
+      box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      box.addEventListener("touchend", function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        var vis = visibleThumbs(g); if (vis.length < 2) return;
+        var cur = vis.filter(function (t) { return t.getAttribute("aria-current") === "true"; })[0];
+        var i = Math.max(0, vis.indexOf(cur)) + (dx < 0 ? 1 : -1);
+        setMain(g, vis[(i + vis.length) % vis.length]);
+      }, { passive: true });
+    });
   }
 
   /* ---------- tarjetas: el color cambia con el puntero ---------- */
@@ -459,6 +484,7 @@
     initMarquee();
     initHeroVideo();
     $$('[data-product]').forEach(initProduct);
+    initSwipe();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
