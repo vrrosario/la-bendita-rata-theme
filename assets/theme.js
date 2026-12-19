@@ -186,6 +186,20 @@
   }
   function initSwipe() {
     $$("[data-gallery]").forEach(function (g) {
+      // Pase automatico en movil hasta que la persona toque algo de la ficha.
+      var mq = window.matchMedia("(max-width: 768px)"), still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (mq.matches && !still.matches) {
+        var timer = setInterval(function () {
+          if (document.hidden) return;
+          var r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+          var vis = visibleThumbs(g); if (vis.length < 2) return;
+          var cur = vis.filter(function (t) { return t.getAttribute("aria-current") === "true"; })[0];
+          setMain(g, vis[(Math.max(0, vis.indexOf(cur)) + 1) % vis.length]);
+        }, 3500);
+        var root = g.closest("[data-product]") || g;
+        var stop = function () { clearInterval(timer); root.removeEventListener("click", stop); g.removeEventListener("touchstart", stop); };
+        root.addEventListener("click", stop); g.addEventListener("touchstart", stop, { passive: true });
+      }
       var box = $(".gallery-main", g); if (!box) return;
       var x0 = null, y0 = 0;
       box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
