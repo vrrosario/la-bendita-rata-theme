@@ -467,13 +467,13 @@ body.is-locked { overflow: hidden; }
 /* Producto en móvil: precio y colores antes del scroll */
 @media (max-width: 768px) {
   .pp { padding-top: 88px; }
-  .pp-grid { gap: 14px; }
+  .pp-grid { gap: 12px; }
   .gallery { gap: 8px; }
-  .gallery { width: 100%; max-width: 300px; margin: 0 auto; }
+  .gallery { width: 100%; max-width: none; margin: 0; }
   .gallery-main { aspect-ratio: 1; }
   .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
   .gallery-thumbs::-webkit-scrollbar { display: none; }
-  .gallery-thumbs .thumb { flex: 0 0 52px; width: 52px; height: 52px; }
+  .gallery-thumbs .thumb { flex: 0 0 46px; width: 46px; height: 46px; }
   .pp-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: start; }
   .pp-info > * { grid-column: 1 / -1; }
   .pp-info > .pp-title { grid-column: 1; grid-row: 1; font-size: 34px; }
