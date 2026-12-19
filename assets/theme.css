@@ -494,7 +494,7 @@ body.is-locked { overflow: hidden; }
   .pp .gallery-thumbs { display: none; }
   .pp .gallery-main { touch-action: pan-y; }
   .pp .gallery-count:not([hidden]) { display: block; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; line-height: 1; padding: 6px 9px; letter-spacing: 1px; pointer-events: none; }
-  .pp .opt-values:has(.swatch) { gap: 12px; }
+  .pp .opt-values:has(.swatch) { gap: 12px; padding: 4px 18px 4px 4px; margin-left: -4px; }
   .pp .opt-values .swatch { flex: 0 0 auto; width: auto; gap: 0; }
   .pp .opt-values .swatch-dot { width: 36px; height: 36px; border-width: 2px; }
   .pp .opt-values .swatch[aria-checked="true"] .swatch-dot { box-shadow: 0 0 0 2px var(--c-mint, #fff), 0 0 0 4px #000; border-color: transparent; }
