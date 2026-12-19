@@ -469,8 +469,8 @@ body.is-locked { overflow: hidden; }
   .pp { padding-top: 88px; }
   .pp-grid { gap: 14px; }
   .gallery { gap: 8px; }
-  .gallery-main { aspect-ratio: 5 / 4; }
-  .gallery-main img { object-fit: contain; }
+  .gallery { width: 100%; max-width: 300px; margin: 0 auto; }
+  .gallery-main { aspect-ratio: 1; }
   .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
   .gallery-thumbs::-webkit-scrollbar { display: none; }
   .gallery-thumbs .thumb { flex: 0 0 52px; width: 52px; height: 52px; }
