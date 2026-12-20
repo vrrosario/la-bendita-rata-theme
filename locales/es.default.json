@@ -76,7 +76,10 @@
     "length": "Largo",
     "less": "Menos",
     "more": "Más",
-    "view_in": "Ver en"
+    "view_in": "Ver en",
+    "trust_made": "Dibujada a mano e impresa solo para ti. Sale en 2–4 días hábiles.",
+    "trust_ship": "Envío a todo EE. UU. ¿Desde RD? Usa la dirección de tu casillero.",
+    "trust_safe": "Pago seguro. Si llega defectuosa o equivocada, te la reponemos gratis."
   },
   "pages": {
     "not_found": "Esta página no existe, rata",

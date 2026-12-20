@@ -74,6 +74,11 @@
           <button type="submit" class="cta buy-btn" data-buy-btn{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}{{ 'general.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</button>
         </div>
         <p class="form-msg" data-form-msg role="alert"></p>
+        <ul class="pp-trust">
+          <li><span class="pp-trust-ic" aria-hidden="true">✎</span>{{ 'product.trust_made' | t }}</li>
+          <li><span class="pp-trust-ic" aria-hidden="true">➜</span>{{ 'product.trust_ship' | t }}</li>
+          <li><span class="pp-trust-ic" aria-hidden="true">✓</span>{{ 'product.trust_safe' | t }}</li>
+        </ul>
       {%- endform -%}
 
       {%- assign historia = product.metafields.custom.historia.value -%}

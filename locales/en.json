@@ -76,7 +76,10 @@
     "length": "Length",
     "less": "Less",
     "more": "More",
-    "view_in": "View in"
+    "view_in": "View in",
+    "trust_made": "Hand-drawn and printed just for you. Ships in 2–4 business days.",
+    "trust_ship": "Ships anywhere in the US. In the DR? Use your mailbox (casillero) address.",
+    "trust_safe": "Secure checkout. If it arrives defective or wrong, we replace it free."
   },
   "pages": {
     "not_found": "This page doesn’t exist, rat",

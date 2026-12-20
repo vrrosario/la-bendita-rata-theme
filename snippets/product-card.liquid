@@ -52,6 +52,11 @@
       <h3 class="card-name">{{ product.title }}</h3>
       <span class="card-price">{{ product.price | money }}</span>
     </div>
+    {%- assign rv = product.metafields.reviews.rating.value -%}
+    {%- assign rc = product.metafields.reviews.rating_count.value | default: 0 -%}
+    {%- if rv != blank and rc > 0 -%}
+      <span class="card-stars" aria-label="{{ rv.rating | round: 1 }} / {{ rv.scale_max }}"><span aria-hidden="true">{% assign full = rv.rating | round %}{% for i in (1..5) %}{% if i <= full %}★{% else %}☆{% endif %}{% endfor %}</span> <small>({{ rc }})</small></span>
+    {%- endif -%}
   </a>
   {%- if product.available -%}
     <button type="button" class="cta-secondary" data-quick-view="{{ product.handle }}">{{ 'product.take_it' | t }}</button>

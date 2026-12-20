@@ -543,3 +543,11 @@ body.is-locked { overflow: hidden; }
   .pp-reviews .jm-action-buttons__button[data-testid="write-review-button"] { font-size: 16px !important; }
   .pp-reviews .jm-review-item { padding: 18px !important; }
 }
+
+/* Confianza bajo el botón de compra + estrellas en tarjetas (dic 2026) */
+.pp-trust{list-style:none;margin:16px 0 0;padding:14px 16px;border:3px solid #000;background:#fff;display:grid;gap:8px}
+.pp-trust li{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.4 'Inter',sans-serif;color:#0e0c0c}
+.pp-trust-ic{flex:none;width:22px;height:22px;display:grid;place-items:center;background:var(--c-lime,#93DD02);border:2px solid #000;font-size:12px;line-height:1}
+.card-stars{display:block;margin:-6px 0 10px;font:400 14px/1 'Inter',sans-serif;color:#ffa31f;letter-spacing:1px}
+.card-stars small{color:inherit;opacity:.8;letter-spacing:0;font-size:12px}
+.best .card-stars{color:#ffa31f}
