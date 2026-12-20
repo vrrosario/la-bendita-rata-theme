@@ -510,3 +510,36 @@ body.is-locked { overflow: hidden; }
   .pp .gallery-thumbs .thumb { position: relative; overflow: hidden; padding: 0; flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
   .pp .gallery-thumbs .thumb[aria-current="true"] { border: 2px solid var(--c-red); }
 }
+
+/* ---------- Judge.me on brand (v2, widget nuevo .jm-*, dic 2026) ---------- */
+.pp-reviews .jm-review-widget { --jm-review-widget-button-color: var(--c-red); --jm-review-widget-text-color: var(--c-text); font-family: 'Inter', sans-serif !important; color: var(--c-text) !important; background: transparent !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: left; }
+.pp-reviews .jm-review-widget *, .pp-reviews .jm-review-widget *::before, .pp-reviews .jm-review-widget *::after { border-radius: 0 !important; }
+.pp-reviews .jm-review-widget :is(p, span, div, a, li, label, input, select, textarea, time) { font-family: 'Inter', sans-serif; }
+.pp-reviews #judgeme_product_reviews, .pp-reviews .shopify-app-block { width: 100%; max-width: 100%; margin: 0; padding: 0; background: transparent !important; }
+/* cabecera */
+.pp-reviews .jm-review-widget__header { padding-bottom: 24px !important; margin-bottom: 24px !important; border-bottom: 3px solid #000 !important; }
+.pp-reviews .jm-average-rating-display, .pp-reviews .jm-average-rating-display * { font-family: 'Lilita One', sans-serif !important; font-weight: 400 !important; }
+.pp-reviews .jm-progress-bar__fill { background: #ffa31f !important; }
+/* botones */
+.pp-reviews .jm-action-buttons__button, .pp-reviews .jm-load-more-pagination .jm-button { font-family: 'Lilita One', sans-serif !important; font-weight: 400 !important; text-transform: uppercase !important; letter-spacing: .5px; box-shadow: none !important; transition: background .2s, border-color .2s, transform .2s; }
+.pp-reviews .jm-action-buttons__button[data-testid="write-review-button"] { background: var(--c-red) !important; color: #fff !important; border: 2px solid var(--c-red) !important; font-size: 18px !important; }
+@media (hover: hover) { .pp-reviews .jm-action-buttons__button[data-testid="write-review-button"]:hover { background: var(--c-red-hover) !important; border-color: var(--c-red-hover) !important; transform: translateY(-3px); } }
+.pp-reviews .jm-action-buttons__button:not([data-testid="write-review-button"]), .pp-reviews .jm-review-widget button[aria-haspopup], .pp-reviews .jm-sort-filter__select, .pp-reviews .jm-search-bar__input { border: 2px solid #000 !important; background: transparent !important; color: var(--c-text) !important; }
+/* reseñas */
+.pp-reviews .jm-review-item { background: #fff !important; border: 3px solid #000 !important; padding: 22px 24px !important; margin: 0 0 20px !important; box-shadow: none !important; }
+.pp-reviews .jm-reviewer-info__name, .pp-reviews .jm-review-content__title { font-family: 'Lilita One', sans-serif !important; font-weight: 400 !important; line-height: 1.15 !important; }
+.pp-reviews .jm-reviewer-info__name { font-size: 20px !important; }
+.pp-reviews .jm-review-content__title { font-size: 22px !important; }
+.pp-reviews .jm-review-content__body { font-size: 16px !important; line-height: 1.55 !important; }
+.pp-reviews .jm-verified-buyer-badge { background: #000 !important; border-color: #000 !important; }
+.pp-reviews .jm-verified-buyer-badge, .pp-reviews .jm-verified-buyer-badge__text { color: #fff !important; font-family: 'Lilita One', sans-serif !important; font-weight: 400 !important; text-transform: uppercase; font-size: 12px !important; }
+.pp-reviews .jm-media-thumbnail-list__thumbnail { border: 2px solid #000 !important; }
+.pp-reviews .jm-shop-reply { border-left: 3px solid var(--c-red) !important; background: var(--c-cream) !important; }
+.pp-reviews .jm-pagination-controls, .pp-reviews .jm-pagination-controls * { font-family: 'Lilita One', sans-serif !important; }
+/* badge bajo el título del producto */
+.pp-rating .jdgm-prev-badge__text { font-family: 'Lilita One', sans-serif !important; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.pp-rating .jdgm-star { color: #ffa31f !important; }
+@media (max-width: 768px) {
+  .pp-reviews .jm-action-buttons__button[data-testid="write-review-button"] { font-size: 16px !important; }
+  .pp-reviews .jm-review-item { padding: 18px !important; }
+}

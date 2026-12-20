@@ -1,0 +1,126 @@
+{%- comment -%} Pop-up de bienvenida · RATA15 · se muestra a los X s, una vez por visitante {%- endcomment -%}
+{%- unless template.name == 'password' or section.settings.enabled == false -%}
+{%- liquid
+  assign img = section.settings.image
+  if img == blank
+    assign img = images['lbr-hero-04-br-heather-gray-stoop-washington-heights.jpg']
+  endif
+  assign code = section.settings.code | default: 'RATA15'
+  assign img_style = 'object-position:' | append: section.settings.focus
+-%}
+<div class="lbr-pop" id="LbrPop" role="dialog" aria-modal="true" aria-labelledby="LbrPopTitle" hidden
+  data-delay="{{ section.settings.delay }}" data-test="{{ section.settings.test_mode }}">
+  <div class="lbr-pop__overlay" data-pop-close></div>
+  <div class="lbr-pop__box">
+    <button type="button" class="lbr-pop__close" data-pop-close aria-label="{{ 'popup.close' | t }}">&times;</button>
+    {%- if img != blank -%}
+      <div class="lbr-pop__media">
+        {{ img | image_url: width: 1000 | image_tag: loading: 'lazy', alt: img.alt, style: img_style }}
+      </div>
+    {%- endif -%}
+    <div class="lbr-pop__body">
+      {%- form 'customer', class: 'lbr-pop__form', id: 'LbrPopForm' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, popup">
+        <div class="lbr-pop__step" data-step="form">
+          <p class="lbr-pop__eyebrow">{{ 'popup.eyebrow' | t }}</p>
+          <h2 class="lbr-pop__title" id="LbrPopTitle">{{ 'popup.title' | t }}</h2>
+          <p class="lbr-pop__text">{{ 'popup.text' | t }}</p>
+          {%- if form.errors -%}<p class="lbr-pop__error" data-pop-error>{{ 'popup.error' | t }}</p>{%- endif -%}
+          <label class="visually-hidden" for="LbrPopEmail">Email</label>
+          <input class="lbr-pop__input" id="LbrPopEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'footer.placeholder' | t }}">
+          <button type="submit" class="cta lbr-pop__cta">{{ 'popup.cta' | t }}</button>
+          <button type="button" class="lbr-pop__nope" data-pop-close>{{ 'popup.nope' | t }}</button>
+          <p class="lbr-pop__fine">{{ 'popup.fine' | t }}</p>
+        </div>
+        <div class="lbr-pop__step" data-step="ok" hidden>
+          <p class="lbr-pop__eyebrow">{{ 'popup.ok_eyebrow' | t }}</p>
+          <h2 class="lbr-pop__title">{{ 'popup.ok_title' | t }}</h2>
+          <p class="lbr-pop__text">{{ 'popup.ok_text' | t }}</p>
+          <div class="lbr-pop__code">{{ code }}</div>
+          <a class="cta lbr-pop__cta" href="/discount/{{ code }}?redirect={{ routes.all_products_collection_url | url_encode }}">{{ 'popup.ok_cta' | t }}</a>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .lbr-pop[hidden]{display:none}
+  .lbr-pop{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:20px}
+  .lbr-pop__overlay{position:absolute;inset:0;background:rgba(14,12,12,.6);opacity:0;transition:opacity .35s ease}
+  .lbr-pop__box{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(860px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--c-cream,#f4ecd6);border:3px solid #000;box-shadow:10px 10px 0 #000;transform:translateY(24px);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+  .lbr-pop.is-open .lbr-pop__overlay{opacity:1}
+  .lbr-pop.is-open .lbr-pop__box{transform:none;opacity:1}
+  .lbr-pop__media{border-right:3px solid #000;min-height:100%;background:#000}
+  .lbr-pop__media img{display:block;width:100%;height:100%;object-fit:cover}
+  .lbr-pop__body{padding:44px 36px 32px;color:#0e0c0c}
+  .lbr-pop__close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:3px solid #000;background:#fff;color:#000;font:400 26px/1 'Lilita One',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lbr-pop__close:hover{background:var(--c-red,#ff3a1f);color:#fff}
+  .lbr-pop__eyebrow{margin:0 0 10px;font:700 12px/1 'Inter',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--c-teal,#00A5B1)}
+  .lbr-pop__title{margin:0 0 12px;font:400 clamp(34px,4.4vw,48px)/.95 'Lilita One',sans-serif;text-transform:uppercase}
+  .lbr-pop__text{margin:0 0 20px;font:400 16px/1.5 'Inter',sans-serif}
+  .lbr-pop__input{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:16px 18px;border:3px solid #000;border-radius:0;background:#fff;font:400 16px 'Inter',sans-serif;color:#000}
+  .lbr-pop__input:focus{outline:3px solid var(--c-orange,#ffa31f);outline-offset:0}
+  .lbr-pop__cta{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;cursor:pointer}
+  .lbr-pop__nope{display:block;margin:14px auto 0;background:none;border:0;font:400 13px 'Inter',sans-serif;color:#0e0c0c;text-decoration:underline;cursor:pointer}
+  .lbr-pop__fine{margin:14px 0 0;font:400 11px/1.4 'Inter',sans-serif;opacity:.7;text-align:center}
+  .lbr-pop__error{margin:0 0 12px;padding:10px 12px;background:var(--c-red,#ff3a1f);color:#fff;font:700 13px 'Inter',sans-serif}
+  .lbr-pop__code{margin:4px 0 20px;padding:12px;border:3px dashed #000;background:var(--c-lime,#93DD02);text-align:center;font:400 44px/1 'Lilita One',sans-serif;letter-spacing:4px}
+  body.lbr-pop-open{overflow:hidden}
+  @media (max-width:700px){
+    .lbr-pop{align-items:flex-end;padding:0}
+    .lbr-pop__box{grid-template-columns:1fr;width:100%;max-height:92vh;box-shadow:none;border-width:3px 0 0}
+    .lbr-pop__media{border-right:0;border-bottom:3px solid #000;height:190px}
+    .lbr-pop__body{padding:26px 22px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){.lbr-pop__box,.lbr-pop__overlay{transition:none}}
+</style>
+
+<script>
+(function(){
+  var pop=document.getElementById('LbrPop'); if(!pop) return;
+  var KEY_SEEN='lbr_pop_seen', KEY_SENT='lbr_pop_sent';
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function del(k){try{localStorage.removeItem(k)}catch(e){}}
+  var lastFocus=null;
+  function open(step){
+    pop.querySelectorAll('[data-step]').forEach(function(s){s.hidden=s.getAttribute('data-step')!==step});
+    lastFocus=document.activeElement; pop.hidden=false; document.body.classList.add('lbr-pop-open');
+    requestAnimationFrame(function(){pop.classList.add('is-open');
+      var f=pop.querySelector('[data-step="'+step+'"] input[type=email], [data-step="'+step+'"] a'); if(f) f.focus({preventScroll:true});});
+    set(KEY_SEEN,'1');
+  }
+  function close(){pop.classList.remove('is-open'); document.body.classList.remove('lbr-pop-open');
+    setTimeout(function(){pop.hidden=true},350); if(lastFocus&&lastFocus.focus) lastFocus.focus();}
+  pop.querySelectorAll('[data-pop-close]').forEach(function(b){b.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden) close()});
+  var form=document.getElementById('LbrPopForm');
+  if(form) form.addEventListener('submit',function(){set(KEY_SENT,'1')});
+  var sent=get(KEY_SENT)==='1';
+  var posted=/[?&]customer_posted=true/.test(location.search);
+  if(sent && posted){ del(KEY_SENT); open('ok'); return; }
+  if(sent && pop.querySelector('[data-pop-error]')){ del(KEY_SENT); open('form'); return; }
+  if(sent) del(KEY_SENT);
+  var test=pop.getAttribute('data-test')==='true';
+  if(get(KEY_SEEN)==='1' && !test) return;
+  var d=parseInt(pop.getAttribute('data-delay'),10); if(isNaN(d)) d=5;
+  setTimeout(function(){ if(pop.hidden) open('form') }, d*1000);
+})();
+</script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Pop-up bienvenida",
+  "class": "lbr-pop-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Activar pop-up", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Foto lifestyle", "info": "Si está vacío usa la foto del stoop (hero-04)." },
+    { "type": "text", "id": "focus", "label": "Encuadre de la foto (object-position)", "default": "65% 50%" },
+    { "type": "range", "id": "delay", "label": "Segundos antes de aparecer", "min": 0, "max": 30, "step": 1, "unit": "s", "default": 5 },
+    { "type": "text", "id": "code", "label": "Código de descuento", "default": "RATA15" },
+    { "type": "checkbox", "id": "test_mode", "label": "Modo prueba (sale siempre, ignora 'una vez por visitante')", "default": false }
+  ]
+}
+{% endschema %}

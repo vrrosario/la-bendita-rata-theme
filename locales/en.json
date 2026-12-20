@@ -97,5 +97,19 @@
   },
   "reviews": {
     "title": "What people are saying"
+  },
+  "popup": {
+    "close": "Close",
+    "eyebrow": "Welcome to the Rat",
+    "title": "15% off your first tee",
+    "text": "Join the list: new drops, street phrases and 15% off your first order.",
+    "cta": "Get my 15%",
+    "nope": "Nah, I’ll pay full price",
+    "fine": "Zero spam. Unsubscribe anytime.",
+    "error": "That email won’t fly. Check it and try again.",
+    "ok_eyebrow": "You’re one of the Rats",
+    "ok_title": "Here’s your 15%",
+    "ok_text": "We also sent it to your inbox. Use it on your first order.",
+    "ok_cta": "Use my 15%"
   }
 }

@@ -97,5 +97,19 @@
   },
   "reviews": {
     "title": "Lo que dice la gente"
+  },
+  "popup": {
+    "close": "Cerrar",
+    "eyebrow": "Bienvenida a la Rata",
+    "title": "15 % pa’ tu primera camiseta",
+    "text": "Únete a la lista: drops nuevos, frases callejeras y un 15 % en tu primera compra.",
+    "cta": "Quiero mi 15 %",
+    "nope": "Nah, pago completo",
+    "fine": "Cero spam. Te das de baja cuando quieras.",
+    "error": "Ese correo no cuela. Revísalo y prueba otra vez.",
+    "ok_eyebrow": "Ya eres de la Rata",
+    "ok_title": "Aquí tu 15 %",
+    "ok_text": "También te lo mandamos al correo. Úsalo en tu primera compra.",
+    "ok_cta": "Usar mi 15 %"
   }
 }
