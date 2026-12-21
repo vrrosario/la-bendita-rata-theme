@@ -96,6 +96,8 @@ input, textarea, select { font: inherit; }
 .hero-title { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: clamp(40px, 5.28vw, 76px); line-height: 1; }
 .hero-sub { font-size: clamp(18px, 1.67vw, 24px); line-height: 1.2; margin-top: clamp(20px, 2.5vw, 36px); }
 .hero-cta { margin-top: 32px; }
+.cta.hero-cta { background: var(--c-lime, #93DD02); border-color: var(--c-lime, #93DD02); color: #000; }
+@media (hover: hover) { .cta.hero-cta:hover { background: #7fc002; border-color: #7fc002; } }
 @media (max-width: 480px) {
   .hero { height: clamp(460px, 102vw, calc(100svh - 120px)); align-items: flex-end; }
   .hero-media img, .hero-video { object-position: center bottom; }
