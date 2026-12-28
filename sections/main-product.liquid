@@ -75,9 +75,8 @@
         </div>
         <p class="form-msg" data-form-msg role="alert"></p>
         <ul class="pp-trust">
-          <li><span class="pp-trust-ic" aria-hidden="true">✎</span>{{ 'product.trust_made' | t }}</li>
-          <li><span class="pp-trust-ic" aria-hidden="true">➜</span>{{ 'product.trust_ship' | t }}</li>
-          <li><span class="pp-trust-ic" aria-hidden="true">✓</span>{{ 'product.trust_safe' | t }}</li>
+          <li><img class="pp-trust-ic" src="{{ 'lbr-icono-lapiz-papel.webp' | file_url }}" alt="" width="60" height="60" loading="lazy" decoding="async"><span>{{ 'product.trust_made' | t }}</span></li>
+          <li><img class="pp-trust-ic" src="{{ 'lbr-icono-empaque.webp' | file_url }}" alt="" width="60" height="60" loading="lazy" decoding="async"><span>{{ 'product.trust_ship' | t }}</span></li>
         </ul>
       {%- endform -%}
 

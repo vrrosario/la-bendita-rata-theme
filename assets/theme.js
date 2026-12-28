@@ -271,38 +271,80 @@
     });
   })();
 
-  // Solo fotos del color elegido: por nombre de archivo o texto alternativo.
-  function filterGallery(root) {
+  // Fotos de un color, en orden: el mock plano primero, las lifestyle despues.
+  function photosFor(root, color) {
+    var g = $('[data-gallery]', root); if (!g || !color) return [];
+    var thumbs = $$('.thumb', g);
+    var h = handleize(color), low = color.toLowerCase();
+    // Coincidencia exacta 'color <nombre> -' en el alt, para que Black no traiga Graphite Black.
+    var exact = 'color ' + low + ' -';
+    var show = thumbs.filter(function (t) { return (t.getAttribute('data-alt') || '').indexOf(exact) > -1; });
+    if (!show.length) show = thumbs.filter(function (t) {
+      return (t.getAttribute('data-key') || '').indexOf(h) > -1 || (t.getAttribute('data-alt') || '').indexOf(low) > -1;
+    });
+    if (!show.length) {
+      var ci = optIndex(root, 'color'), key = '';
+      variantsOf(root).some(function (v) {
+        if (v['option' + (ci + 1)] === color && v.featured_image) { key = fileKey(v.featured_image.src); return true; }
+        return false;
+      });
+      show = thumbs.filter(function (t) { return key && t.getAttribute('data-key') === key; });
+    }
+    function isLife(t) { return ((t.getAttribute('data-key') || '') + ' ' + (t.getAttribute('data-alt') || '')).indexOf('lifestyle') > -1; }
+    return show.filter(function (t) { return !isLife(t); }).concat(show.filter(isLife)).slice(0, 7);
+  }
+
+  // Posicion de la foto que se esta viendo (0 = la primera).
+  function curPos(g) {
+    var vis = visibleThumbs(g), cur = vis.filter(function (t) { return t.getAttribute('aria-current') === 'true'; })[0];
+    return Math.max(0, vis.indexOf(cur));
+  }
+
+  // Cambia solo la foto grande, sin tocar las miniaturas (para la vista previa).
+  function previewMain(g, thumb) {
+    var main = $('[data-gallery-main]', g); if (!main || !thumb) return;
+    var large = thumb.getAttribute('data-large'), set = thumb.getAttribute('data-srcset') || '';
+    var token = String(Date.now() + Math.random()); main.setAttribute('data-token', token);
+    var pre = new Image();
+    if (set) { pre.sizes = main.sizes || '(min-width: 769px) 50vw, 100vw'; pre.srcset = set; }
+    pre.src = large;
+    var swap = function () { if (main.getAttribute('data-token') !== token) return; if (set) main.srcset = set; else main.removeAttribute('srcset'); main.src = large; };
+    if (pre.complete) swap(); else { pre.onload = swap; pre.onerror = swap; }
+  }
+
+  // Solo fotos del color elegido. Con keep, se queda en la misma posicion (foto 2 -> foto 2 del nuevo color).
+  function filterGallery(root, keep) {
     var g = $('[data-gallery]', root); if (!g) return;
     var thumbs = $$('.thumb', g);
-    var color = colorValue(root);
-    var show = [];
-    if (color) {
-      var h = handleize(color), low = color.toLowerCase();
-      // Coincidencia exacta 'color <nombre> -' en el alt, para que Black no traiga Graphite Black.
-      var exact = 'color ' + low + ' -';
-      show = thumbs.filter(function (t) { return (t.getAttribute('data-alt') || '').indexOf(exact) > -1; });
-      if (!show.length) show = thumbs.filter(function (t) {
-        return (t.getAttribute('data-key') || '').indexOf(h) > -1 || (t.getAttribute('data-alt') || '').indexOf(low) > -1;
-      });
-      if (!show.length) {
-        var ci = optIndex(root, 'color'), key = '';
-        variantsOf(root).some(function (v) {
-          if (v['option' + (ci + 1)] === color && v.featured_image) { key = fileKey(v.featured_image.src); return true; }
-          return false;
-        });
-        show = thumbs.filter(function (t) { return key && t.getAttribute('data-key') === key; });
-      }
-    }
+    var pos = keep ? curPos(g) : 0;
+    var show = photosFor(root, colorValue(root));
     if (!show.length) show = thumbs.slice(0, 1);
-    // El mock plano (sin 'lifestyle') va siempre primero; las lifestyle despues.
-    function isLife(t) { return ((t.getAttribute('data-key') || '') + ' ' + (t.getAttribute('data-alt') || '')).indexOf('lifestyle') > -1; }
-    show = show.filter(function (t) { return !isLife(t); }).concat(show.filter(isLife));
-    show = show.slice(0, 7);
     thumbs.forEach(function (t) { t.hidden = show.indexOf(t) === -1; });
     var row = $('[data-gallery-thumbs]', g);
     if (row) { show.forEach(function (t) { row.appendChild(t); }); row.hidden = show.length < 2; }
-    if (show[0]) setMain(g, show[0]);
+    g.removeAttribute('data-preview');
+    if (show.length) setMain(g, show[Math.min(pos, show.length - 1)]);
+  }
+
+  // Vista previa del color al pasar el raton por la muestra (solo con raton).
+  function endPreview(g) {
+    if (!g.hasAttribute('data-preview')) return;
+    g.removeAttribute('data-preview');
+    var cur = $('.thumb[aria-current="true"]', g); if (cur) previewMain(g, cur);
+  }
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointerover', function (e) {
+      var sw = e.target.closest ? e.target.closest('.opt--color .swatch') : null;
+      if (!sw) { $$('[data-gallery][data-preview]').forEach(endPreview); return; }
+      var root = sw.closest('[data-product]'); if (!root) return;
+      var g = $('[data-gallery]', root); if (!g) return;
+      var val = sw.getAttribute('data-value');
+      if (val === colorValue(root)) { endPreview(g); return; }
+      if (g.getAttribute('data-preview') === val) return;
+      var list = photosFor(root, val); if (!list.length) return;
+      g.setAttribute('data-preview', val);
+      previewMain(g, list[Math.min(curPos(g), list.length - 1)]);
+    });
   }
 
   // Oculta tallas que no existen para el color elegido.
@@ -340,7 +382,7 @@
     var root = btn.closest('[data-product]'); if (!root) return;
     e.preventDefault();
     pick(btn);
-    if (btn.closest('.opt--color')) { filterSizes(root); filterGallery(root); }
+    if (btn.closest('.opt--color')) { filterSizes(root); filterGallery(root, true); }
     syncProduct(root);
   });
 
