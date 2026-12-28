@@ -6,7 +6,8 @@
     {%- for block in section.blocks limit: limit -%}
       <figure class="freebie" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-          <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" width="252" height="448" loading="lazy">
+          {%- assign thumb = block.settings.thumb | default: block.settings.image -%}
+          <img src="{{ thumb | image_url: width: 450 }}" srcset="{{ thumb | image_url: width: 300 }} 300w, {{ thumb | image_url: width: 450 }} 450w, {{ thumb | image_url: width: 600 }} 600w" sizes="(min-width: 1200px) 252px, (min-width: 769px) 22vw, 45vw" alt="{{ block.settings.title | escape }}" width="252" height="448" loading="lazy" decoding="async">
           <a class="freebie-dl" href="{{ block.settings.image | image_url: width: 3000 }}" data-download="{{ block.settings.title | default: 'fondo' | handleize }}">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>{{ section.settings.button_label }}
           </a>
@@ -43,7 +44,8 @@
       "type": "wallpaper",
       "name": "Fondo",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Imagen (1290 x 2796)" },
+        { "type": "image_picker", "id": "image", "label": "Imagen para descargar (HD, 1320 x 2868)" },
+        { "type": "image_picker", "id": "thumb", "label": "Miniatura (sin logo)", "info": "La que se ve en la página. Vacío = usa la de descarga." },
         { "type": "text", "id": "title", "label": "Nombre" }
       ]
     }
