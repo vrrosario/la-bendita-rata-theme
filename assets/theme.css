@@ -544,11 +544,11 @@ body.is-locked { overflow: hidden; }
 }
 
 /* Confianza bajo el botón de compra + estrellas en tarjetas (dic 2026) */
-.pp-trust{list-style:none;margin:20px 0 0;padding:18px 20px;border:3px solid #000;background:#fff;display:grid;gap:20px}
+.pp-trust{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
 .pp-trust li{display:flex;gap:16px;align-items:center;font-size:18px;line-height:1.55;color:var(--c-text)}
-.pp-trust-ic{flex:none;width:60px;height:60px;padding:6px;box-sizing:border-box;border:3px solid #000;border-radius:50%;background:#ffa31f;object-fit:contain;display:block;animation:ic-dibuja 1.4s steps(1) infinite}
+.pp-trust-ic{flex:none;width:60px;height:60px;padding:5px;box-sizing:border-box;border:0;border-radius:56% 44% 52% 48% / 45% 54% 46% 55%;background:#ffa31f;object-fit:contain;display:block;animation:ic-dibuja 1.4s steps(1) infinite}
 @keyframes ic-dibuja{0%{transform:rotate(0)}25%{transform:rotate(-7deg) translate(-1px,1px)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg) translate(1px,0)}}
-.pp-trust li:nth-child(2) .pp-trust-ic{background:#00A5B1;animation-name:ic-envio;animation-duration:1.6s}
+.pp-trust li:nth-child(2) .pp-trust-ic{border-radius:47% 53% 44% 56% / 55% 46% 54% 45%;background:#00A5B1;animation-name:ic-envio;animation-duration:1.6s}
 @keyframes ic-envio{0%{transform:translateY(0)}20%{transform:translateY(-4px) rotate(-5deg)}40%{transform:translateY(0) rotate(4deg)}60%{transform:translateY(-2px) rotate(-2deg)}80%{transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.pp-trust-ic{animation:none!important}}
 .card-stars{display:block;margin:-6px 0 10px;font:400 14px/1 'Inter',sans-serif;color:#ffa31f;letter-spacing:1px}
