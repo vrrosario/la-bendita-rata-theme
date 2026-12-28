@@ -131,40 +131,40 @@
     "freebies": {
       "type": "freebies",
       "blocks": {
-        "w1": {
+        "n1": {
           "type": "wallpaper",
           "settings": {
-            "image": "shopify://shop_images/fondo-4-las-antorchas.jpg",
-            "title": ""
+            "image": "shopify://shop_images/bendita-rata-wallpaper-01-agobio.jpg",
+            "title": "agobio"
           }
         },
-        "w4": {
+        "n2": {
           "type": "wallpaper",
           "settings": {
-            "image": "shopify://shop_images/fondo-2-el-callejon.jpg",
-            "title": ""
+            "image": "shopify://shop_images/bendita-rata-wallpaper-02-el-unico-justo.jpg",
+            "title": "el-unico-justo"
           }
         },
-        "w2": {
+        "n3": {
           "type": "wallpaper",
           "settings": {
-            "image": "shopify://shop_images/fondo-3-la-mosca.jpg",
-            "title": ""
+            "image": "shopify://shop_images/bendita-rata-wallpaper-03-callejon-de-ratas.jpg",
+            "title": "callejon-de-ratas"
           }
         },
-        "w3": {
+        "n4": {
           "type": "wallpaper",
           "settings": {
-            "image": "shopify://shop_images/fondo-1-el-sofa.jpg",
-            "title": ""
+            "image": "shopify://shop_images/bendita-rata-wallpaper-04-stop-vaping.jpg",
+            "title": "stop-vaping"
           }
         }
       },
       "block_order": [
-        "w1",
-        "w4",
-        "w2",
-        "w3"
+        "n1",
+        "n2",
+        "n3",
+        "n4"
       ],
       "settings": {
         "heading": "Fondos de pantalla",
